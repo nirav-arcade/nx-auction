@@ -226,6 +226,13 @@ h1.hero em{font-style:normal;color:var(--gold);display:block}
 .feed li{font-size:11px;color:#c8cfdf;display:flex;justify-content:space-between;gap:8px}
 .feed li em{font-style:normal;color:var(--mut);font-size:10px;white-space:nowrap}
 .feed .ph{color:#4e5568;font-size:11px}
+.langbtn{border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--mut);font-family:inherit;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;cursor:pointer}
+.langgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 18px}
+.langitem{display:flex;flex-direction:column;gap:3px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 13px;cursor:pointer;font-family:inherit;text-align:left}
+.langitem b{font-size:15px;color:var(--ink);font-weight:600}
+.langitem span{font-size:10px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.langitem.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(245,197,66,.35)}
+.langitem.on b{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -235,44 +242,44 @@ h1.hero em{font-style:normal;color:var(--gold);display:block}
   <section class="screen on" id="scr-home">
     <div class="brand">
       <div class="logo"><div class="dot">N</div><b>NX LEGEND <span>435</span></b></div>
-      <div class="pill">Auction Game</div>
+      <button class="pill langbtn" id="btn-lang">Auction Game</button>
     </div>
-    <h1 class="hero">Cricket<em>Auction 5v5</em></h1>
-    <p class="sub">Ek computer ke saath bidding war. ₹50 Crore purse, 5 players, 10 second ka clock. Boli lagao, squad banao, jeeto.</p>
+    <h1 class="hero"><span id="t-h1">Cricket</span><em id="t-h2">Auction 5v5</em></h1>
+    <p class="sub" id="t-sub">Ek computer ke saath bidding war. ₹50 Crore purse, 5 players, 7 second ka clock. Boli lagao, squad banao, jeeto.</p>
     <div class="chips">
-      <div class="chip">Purse <b>₹50 Cr</b></div>
-      <div class="chip">Base <b>₹100 L</b></div>
-      <div class="chip">Squad <b>5 + 5</b></div>
-      <div class="chip">Clock <b>10 sec</b></div>
+      <div class="chip"><span id="t-purse">Purse</span> <b>₹50 Cr</b></div>
+      <div class="chip"><span id="t-base">Base</span> <b>₹100 L</b></div>
+      <div class="chip"><span id="t-squad">Squad</span> <b>5 + 5</b></div>
+      <div class="chip"><span id="t-clock">Clock</span> <b>7 sec</b></div>
     </div>
     <div class="stats">
-      <div class="stat"><div class="k">Best Score</div><div class="v" id="st-best">--</div></div>
-      <div class="stat"><div class="k">Streak</div><div class="v" id="st-streak">0</div></div>
-      <div class="stat"><div class="k">Games</div><div class="v" id="st-games">0</div></div>
+      <div class="stat"><div class="k" id="t-best">Best Score</div><div class="v" id="st-best">--</div></div>
+      <div class="stat"><div class="k" id="t-streak">Streak</div><div class="v" id="st-streak">0</div></div>
+      <div class="stat"><div class="k" id="t-games">Games</div><div class="v" id="st-games">0</div></div>
     </div>
     <button class="btn btn-primary" id="btn-start">Naya Auction Shuru Karo</button>
     <button class="btn btn-ghost" id="btn-history">Meri Games</button>
-    <p class="hint">Sirf tumhare phone mein save hota hai. Koi login nahi, koi paisa nahi.</p>
+    <p class="hint" id="t-hint">Sirf tumhare phone mein save hota hai. Koi login nahi, koi paisa nahi.</p>
     <div class="how">
-      <h5>Kaise khelna hai</h5>
-      <div class="step"><div class="num">1</div><div class="tx"><b>Boli lagao</b> — BOLI LAGAO dabao, har dabane par boli badhti hai.</div></div>
-      <div class="step"><div class="num">2</div><div class="tx"><b>Clock dekho</b> — 10 second chup raho to sabse aakhri boli wale ko player mil jayega.</div></div>
-      <div class="step"><div class="num">3</div><div class="tx"><b>Le lo</b> — pasand nahi to player computer ko de do, paisa bachega.</div></div>
+      <h5 id="t-how">Kaise khelna hai</h5>
+      <div class="step"><div class="num">1</div><div class="tx"><b id="t-s1t">Boli lagao</b> — <span id="t-s1x">+25 L, +50 L ya +1 Cr dabao.</span></div></div>
+      <div class="step"><div class="num">2</div><div class="tx"><b id="t-s2t">Clock dekho</b> — <span id="t-s2x">7 second chup raho to aakhri boli wale ko player milega.</span></div></div>
+      <div class="step"><div class="num">3</div><div class="tx"><b id="t-s3t">Pass</b> — <span id="t-s3x">Pasand nahi to pass karo, purse bachega.</span></div></div>
     </div>
-    <div class="foot">Made for <b>NX LEGEND 435</b></div>
+    <div class="foot"><span id="t-madefor">Made for</span> <b>NX LEGEND 435</b></div>
   </section>
 
   <!-- PICK TEAM -->
   <section class="screen" id="scr-pick">
     <div class="topbar">
       <button class="back" id="btn-pick-back">&larr; Home</button>
-      <div class="lotno">Team chuno</div>
+      <div class="lotno" id="t-picktag">Team chuno</div>
     </div>
-    <h1 class="hero" style="font-size:42px">Apni team<em>chuno</em></h1>
-    <p class="sub">Isi code se tum khelo ge. Baaki teen teams computer chalayega.</p>
+    <h1 class="hero" style="font-size:42px"><span id="t-pickh1">Apni team</span><em id="t-pickh2">chuno</em></h1>
+    <p class="sub" id="t-picksub">Isi code se tum khelo ge. Baaki teen teams computer chalayega.</p>
     <div class="pickgrid" id="pickgrid"></div>
     <button class="btn btn-primary" id="btn-pick-start" disabled>Pehle team chuno</button>
-    <p class="hint">Code sirf pehchaan ke liye hai. Koi logo, koi jersey nahi.</p>
+    <p class="hint" id="t-pickhint">Code sirf pehchaan ke liye hai. Koi logo, koi jersey nahi.</p>
   </section>
 
   <!-- GAME -->
@@ -305,9 +312,9 @@ h1.hero em{font-style:normal;color:var(--gold);display:block}
         <div class="sold" id="pl-sold">SOLD</div>
       </div>
       <div class="pstats">
-        <div><span class="k">BASE PRICE</span><b id="pl-base">₹1.5 Cr</b></div>
-        <div><span class="k">FINAL PRICE</span><b id="pl-final">—</b></div>
-        <div><span class="k">TEAM</span><b id="pl-team">—</b></div>
+        <div><span class="k" id="t-baseprice">BASE PRICE</span><b id="pl-base">₹1.5 Cr</b></div>
+        <div><span class="k" id="t-finalprice">FINAL PRICE</span><b id="pl-final">—</b></div>
+        <div><span class="k" id="t-team">TEAM</span><b id="pl-team">—</b></div>
       </div>
       <div class="bidbox">
         <div class="lbl" id="bid-lbl">Abhi ki boli</div>
@@ -316,14 +323,14 @@ h1.hero em{font-style:normal;color:var(--gold);display:block}
       </div>
       <div class="timerwrap" id="timerwrap">
         <div class="tbar" id="tbar"><i id="tfill"></i></div>
-        <div class="tnum"><span id="tnum">10.0s</span><span>Har boli par clock reset</span></div>
+        <div class="tnum"><span id="tnum">10.0s</span><span id="t-reset">Har boli par clock reset</span></div>
       </div>
       <div class="actions" id="actions">
         <div class="bidrow" id="bidrow"></div>
-        <button class="btn-pass" id="btn-pass">PASS<small id="pass-sub">tum out ho jaoge</small></button>
+        <button class="btn-pass" id="btn-pass"><span id="t-pass">PASS</span><small id="t-passsub">tum out ho jaoge</small></button>
       </div>
     </div>
-    <div class="feed"><h4>Auction Feed</h4><ul id="feed"><li class="ph">Pehla lot aa raha hai...</li></ul></div>
+    <div class="feed"><h4 id="t-feed">Auction Feed</h4><ul id="feed"><li class="ph" id="t-feedph">Pehla lot aa raha hai...</li></ul></div>
     <div class="sq" style="margin-top:10px"><h4 id="sq-you">MI</h4><ul id="you-list"><li><span>Khaali</span><span>-</span></li></ul></div>
   </section>
 
@@ -350,7 +357,7 @@ h1.hero em{font-style:normal;color:var(--gold);display:block}
   <section class="screen" id="scr-trade">
     <div class="topbar">
       <button class="back" id="btn-trade-back">&larr; Result</button>
-      <div class="lotno">Trade</div>
+      <div class="lotno" id="t-tradetag">Trade</div>
     </div>
     <div class="tr-tabs" id="tr-tabs"></div>
     <div class="tr-cols">
@@ -358,7 +365,7 @@ h1.hero em{font-style:normal;color:var(--gold);display:block}
       <div class="tr-col"><h5 id="tr-rv">Rival</h5><div id="tr-theirs"></div></div>
     </div>
     <div class="tr-moneybar">
-      <span>Paisa bhi dega</span>
+      <span id="t-pay">Paisa bhi dega</span>
       <div class="trm"><button id="tr-minus">&minus;</button><b id="tr-money">₹0</b><button id="tr-plus">+</button></div>
     </div>
     <button class="btn btn-primary" id="tr-btn" disabled>Ek player dono taraf chuno</button>
@@ -369,10 +376,22 @@ h1.hero em{font-style:normal;color:var(--gold);display:block}
   <section class="screen" id="scr-history">
     <div class="topbar">
       <button class="back" id="btn-back">&larr; Home</button>
-      <div class="lotno">Meri Games</div>
+      <div class="lotno" id="t-mygames">Meri Games</div>
     </div>
     <div class="history" id="hist-list"></div>
     <button class="btn btn-ghost" id="btn-clear">History Saaf Karo</button>
+  </section>
+
+
+  <!-- LANGUAGE -->
+  <section class="screen" id="scr-lang">
+    <div class="topbar">
+      <button class="back" id="btn-lang-back">&larr; Home</button>
+      <div class="lotno" id="t-langtag">Language</div>
+    </div>
+    <h1 class="hero" style="font-size:40px"><span id="t-langtitle">Choose language</span></h1>
+    <div class="langgrid" id="langgrid"></div>
+    <p class="hint" id="t-langnote">Auctioneer ki awaaz abhi Hindi mein hi rahegi.</p>
   </section>
 
 </div>
@@ -540,6 +559,61 @@ function newGame(myCode){
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $(id).classList.add('on');window.scrollTo(0,0)}
 
+
+/* ================= language ================= */
+const LANGS=[["hi","हिंदी","Hindi"],["en","English","English"],["mr","मराठी","Marathi"],["bn","বাংলা","Bengali"],
+ ["te","తెలుగు","Telugu"],["ta","தமிழ்","Tamil"],["kn","ಕನ್ನಡ","Kannada"],["gu","ગુજરાતી","Gujarati"],
+ ["ml","മലയാളം","Malayalam"],["pa","ਪੰਜਾਬੀ","Punjabi"],["or","ଓଡ଼ିଆ","Odia"],["as","অসমীয়া","Assamese"],["ur","اردو","Urdu"]];
+const I18N = {"en": {"pill": "Auction Game", "h1": "Cricket", "h2": "Auction 5v5", "sub": "A bidding war against the computer. ₹50 crore purse, 5 players, 7 second clock. Bid, build your squad, win.", "purse": "Purse", "base": "Base", "squad": "Squad", "clock": "Clock", "best": "Best Score", "streak": "Streak", "games": "Games", "start": "Start New Auction", "mygames": "My Games", "hint": "Saved only on your phone. No login, no money.", "how": "How to play", "s1t": "Bid", "s1x": "Tap +25 L, +50 L or +1 Cr. Every tap raises the price.", "s2t": "Watch the clock", "s2x": "Stay quiet for 7 seconds and the last bid takes the player.", "s3t": "Pass", "s3x": "Don't want him? Pass and keep your purse.", "madefor": "Made for", "back": "Home", "backres": "Result", "picktag": "Choose team", "pickh1": "Pick your", "pickh2": "team", "picksub": "You play as this code. The other three teams are run by the computer.", "pickbtn": "Start auction — {c}", "picknone": "Pick a team first", "pickhint": "The code is only a label. No logos, no jerseys.", "mutechip": "Tap to turn sound on", "baseprice": "BASE PRICE", "finalprice": "FINAL PRICE", "team": "TEAM", "boli": "Current bid", "bylead": "{c} is ahead", "bystart": "Opening...", "bygone": "{c} takes him", "bynone": "No takers", "reset": "Clock resets on every bid", "pass": "PASS", "passsub": "you sit this one out", "feed": "Auction Feed", "feedph": "First lot coming up...", "empty": "Empty", "r_bat": "Batsman", "r_bowl": "Bowler", "r_all": "All-rounder", "r_wk": "Wicket-keeper", "lot": "Lot {n} / {t}", "unsoldround": "Unsold round", "c_finish": "AUCTION OVER", "c_tie": "AUCTION TIED", "c_win": "AUCTION WON", "c_lose": "AUCTION LOST", "t_win": "You win", "t_tie": "It's a tie", "t_code": "{c} wins", "s_win": "Highest squad score — {n}.", "s_tie": "Top score {b}, two teams level.", "s_lose": "Top score {b} — yours {n}.", "avg": "Avg rating {a} · {n} players", "topscore": "Highest score", "bd1": "Squad rating points", "bd2": "Balance ({n}/4 roles)", "bd3": "Money left {m}", "total": "Total", "spent": "{m} spent", "room": "Room", "score": "score", "trade": "Trade", "again": "Play again", "home": "Home", "tradetag": "Trade", "pay": "Plus cash", "trbtn": "Pick one player on each side", "trbtn2": "Trade — {a} / {b}", "nopurse": "Not enough left in your purse", "reject": "{c} says no, offer a bit more", "accept": "{c} agrees — {a} out, {b} in", "you": "You", "rival": "Rival", "passout": "You are out of this player — {c} leads", "unsoldtoast": "{n} unsold — comes back at the end", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "Yours: {n} — {c} {m}", "clearh": "Clear history", "cleared": "History cleared", "histempty": "No games yet. Start your first auction!", "win1": "Won", "lose1": "Lost", "langtag": "Language", "langtitle": "Choose language", "langnote": "The auctioneer's voice stays in Hindi for now.", "langbtn": "Language"}, "hi": {"pill": "ऑक्शन गेम", "h1": "क्रिकेट", "h2": "ऑक्शन 5v5", "sub": "कंप्यूटर के साथ बोली की जंग। ₹50 करोड़ पर्स, 5 खिलाड़ी, 7 सेकंड का क्लॉक। बोली लगाओ, टीम बनाओ, जीतो।", "purse": "पर्स", "base": "बेस", "squad": "स्क्वाड", "clock": "क्लॉक", "best": "बेस्ट स्कोर", "streak": "स्ट्रीक", "games": "गेम", "start": "नया ऑक्शन शुरू करो", "mygames": "मेरे गेम", "hint": "सिर्फ तुम्हारे फोन में सेव होता है। कोई लॉगिन नहीं, कोई पैसा नहीं।", "how": "कैसे खेलना है", "s1t": "बोली लगाओ", "s1x": "+25 L, +50 L या +1 Cr दबाओ। हर दबाने पर दाम बढ़ता है।", "s2t": "क्लॉक देखो", "s2x": "7 सेकंड चुप रहे तो आखिरी बोली वाले को खिलाड़ी मिलेगा।", "s3t": "पास करो", "s3x": "नहीं चाहिए तो पास कर दो, पर्स बचेगा।", "madefor": "बनाया", "back": "होम", "backres": "रिज़ल्ट", "picktag": "टीम चुनो", "pickh1": "अपनी टीम", "pickh2": "चुनो", "picksub": "इस कोड से तुम खेलोगे। बाकी तीन टीमें कंप्यूटर चलाएगा।", "pickbtn": "ऑक्शन शुरू करो — {c}", "picknone": "पहले टीम चुनो", "pickhint": "कोड सिर्फ पहचान के लिए है। कोई लोगो, कोई जर्सी नहीं।", "mutechip": "आवाज़ चालू करने के लिए टैप करो", "baseprice": "बेस प्राइस", "finalprice": "फाइनल प्राइस", "team": "टीम", "boli": "अभी की बोली", "bylead": "{c} सबसे आगे", "bystart": "शुरू हो रही है...", "bygone": "{c} ले गया", "bynone": "कोई नहीं ले रहा", "reset": "हर बोली पर क्लॉक रीसेट", "pass": "पास", "passsub": "तुम इस खिलाड़ी से बाहर", "feed": "ऑक्शन फीड", "feedph": "पहला लॉट आ रहा है...", "empty": "खाली", "r_bat": "बल्लेबाज़", "r_bowl": "गेंदबाज़", "r_all": "ऑलराउंडर", "r_wk": "विकेटकीपर", "lot": "लॉट {n} / {t}", "unsoldround": "अनसोल्ड राउंड", "c_finish": "ऑक्शन खत्म", "c_tie": "ऑक्शन बराबर", "c_win": "ऑक्शन जीत लिया", "c_lose": "ऑक्शन हार गए", "t_win": "तुम जीत गए", "t_tie": "बराबर हो गया", "t_code": "{c} जीते", "s_win": "सबसे ज़्यादा स्क्वाड स्कोर — {n}।", "s_tie": "टॉप स्कोर {b}, दो टीमें बराबर।", "s_lose": "टॉप स्कोर {b} — तुम्हारा {n}।", "avg": "औसत रेटिंग {a} · {n} खिलाड़ी", "topscore": "सबसे ज़्यादा स्कोर", "bd1": "स्क्वाड रेटिंग पॉइंट्स", "bd2": "बैलेंस ({n}/4 रोल)", "bd3": "बचा पैसा {m}", "total": "कुल", "spent": "{m} खर्च", "room": "रूम", "score": "स्कोर", "trade": "ट्रेड करो", "again": "फिर खेलो", "home": "होम", "tradetag": "ट्रेड", "pay": "पैसा भी देगा", "trbtn": "एक खिलाड़ी दोनों तरफ चुनो", "trbtn2": "ट्रेड करो — {a} / {b}", "nopurse": "पर्स में इतना पैसा नहीं है", "reject": "{c} मान नहीं रही, थोड़ा बेहतर ऑफर दो", "accept": "{c} मान गई — {a} गया, {b} आया", "you": "तुम", "rival": "राइवल", "passout": "तुम इस खिलाड़ी से हट गए — {c} आगे है", "unsoldtoast": "{n} अनसोल्ड — आखिर में वापस आएगा", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "तुम्हारा: {n} — {c} {m}", "clearh": "हिस्ट्री साफ करो", "cleared": "हिस्ट्री साफ हो गई", "histempty": "अभी कोई गेम नहीं खेला। पहला ऑक्शन शुरू करो!", "win1": "जीत", "lose1": "हार", "langtag": "भाषा", "langtitle": "भाषा चुनो", "langnote": "कमेंटेटर की आवाज़ अभी हिंदी में ही रहेगी।", "langbtn": "भाषा"}, "mr": {"pill": "ऑक्शन गेम", "h1": "क्रिकेट", "h2": "ऑक्शन 5v5", "sub": "कॉम्प्युटरसोबत बोलीची लढाई. ₹50 कोटी पर्स, 5 खेळाडू, 7 सेकंदाचे घड्याळ. बोली लावा, संघ बनवा, जिंका.", "purse": "पर्स", "base": "बेस", "squad": "संघ", "clock": "घड्याळ", "best": "सर्वोत्तम स्कोअर", "streak": "स्ट्रीक", "games": "गेम", "start": "नवीन ऑक्शन सुरू करा", "mygames": "माझे गेम", "hint": "फक्त तुमच्या फोनमध्ये सेव्ह होते. लॉगिन नाही, पैसे नाही.", "how": "कसे खेळायचे", "s1t": "बोली लावा", "s1x": "+25 L, +50 L किंवा +1 Cr दाबा. प्रत्येक दाब्यावर भाव वाढतो.", "s2t": "घड्याळ पहा", "s2x": "7 सेकंद शांत राहिलात तर शेवटच्या बोलीवाल्याला खेळाडू मिळेल.", "s3t": "पास करा", "s3x": "नको असेल तर पास करा, पर्स वाचेल.", "madefor": "साठी बनवले", "back": "होम", "backres": "निकाल", "picktag": "संघ निवडा", "pickh1": "तुमचा संघ", "pickh2": "निवडा", "picksub": "या कोडने तुम्ही खेळाल. उरलेले तीन संघ कॉम्प्युटर चालवेल.", "pickbtn": "ऑक्शन सुरू करा — {c}", "picknone": "आधी संघ निवडा", "pickhint": "कोड फक्त ओळखीसाठी आहे. लोगो नाही, जर्सी नाही.", "mutechip": "आवाज सुरू करण्यासाठी टॅप करा", "baseprice": "बेस किंमत", "finalprice": "अंतिम किंमत", "team": "संघ", "boli": "आत्ताची बोली", "bylead": "{c} पुढे आहे", "bystart": "सुरू होत आहे...", "bygone": "{c} ने घेतला", "bynone": "कोणी घेत नाही", "reset": "प्रत्येक बोलीवर घड्याळ रीसेट", "pass": "पास", "passsub": "तुम्ही या खेळाडूतून बाहेर", "feed": "ऑक्शन फीड", "feedph": "पहिला लॉट येत आहे...", "empty": "रिकामे", "r_bat": "फलंदाज", "r_bowl": "गोलंदाज", "r_all": "अष्टपैलू", "r_wk": "यष्टीरक्षक", "lot": "लॉट {n} / {t}", "unsoldround": "अनसोल्ड फेरी", "c_finish": "ऑक्शन संपले", "c_tie": "ऑक्शन बरोबरी", "c_win": "ऑक्शन जिंकले", "c_lose": "ऑक्शन हरले", "t_win": "तुम्ही जिंकलात", "t_tie": "बरोबरी झाली", "t_code": "{c} जिंकले", "s_win": "सर्वाधिक संघ स्कोअर — {n}.", "s_tie": "टॉप स्कोअर {b}, दोन संघ बरोबरीत.", "s_lose": "टॉप स्कोअर {b} — तुमचा {n}.", "avg": "सरासरी रेटिंग {a} · {n} खेळाडू", "topscore": "सर्वाधिक स्कोअर", "bd1": "संघ रेटिंग गुण", "bd2": "संतुलन ({n}/4 भूमिका)", "bd3": "उरलेले पैसे {m}", "total": "एकूण", "spent": "{m} खर्च", "room": "रूम", "score": "स्कोअर", "trade": "ट्रेड करा", "again": "पुन्हा खेळा", "home": "होम", "tradetag": "ट्रेड", "pay": "पैसेही देईल", "trbtn": "दोन्ही बाजूला एक खेळाडू निवडा", "trbtn2": "ट्रेड करा — {a} / {b}", "nopurse": "पर्समध्ये इतके पैसे नाहीत", "reject": "{c} मानत नाही, थोडा चांगला ऑफर द्या", "accept": "{c} मान्य केले — {a} गेला, {b} आला", "you": "तुम्ही", "rival": "प्रतिस्पर्धी", "passout": "तुम्ही या खेळाडूतून बाहेर पडलात — {c} पुढे", "unsoldtoast": "{n} अनसोल्ड — शेवटी परत येईल", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "तुमचा: {n} — {c} {m}", "clearh": "हिस्ट्री साफ करा", "cleared": "हिस्ट्री साफ झाली", "histempty": "अजून गेम नाही खेळला. पहिला ऑक्शन सुरू करा!", "win1": "विजय", "lose1": "पराभव", "langtag": "भाषा", "langtitle": "भाषा निवडा", "langnote": "समालोचकाचा आवाज सध्या हिंदीतच राहील.", "langbtn": "भाषा"}, "bn": {"pill": "অকশন গেম", "h1": "ক্রিকেট", "h2": "অকশন 5v5", "sub": "কম্পিউটারের সঙ্গে বিডের লড়াই। ₹50 কোটি পার্স, ৫ জন খেলোয়াড়, ৭ সেকেন্ডের ঘড়ি। বিড করো, দল গড়ো, জেতো।", "purse": "পার্স", "base": "বেস", "squad": "দল", "clock": "ঘড়ি", "best": "সেরা স্কোর", "streak": "স্ট্রিক", "games": "গেম", "start": "নতুন অকশন শুরু করো", "mygames": "আমার গেম", "hint": "শুধু তোমার ফোনে সেভ হয়। কোনো লগইন নেই, টাকা নেই।", "how": "কীভাবে খেলবে", "s1t": "বিড করো", "s1x": "+25 L, +50 L বা +1 Cr চাপো। প্রতিবার দাম বাড়ে।", "s2t": "ঘড়ি দেখো", "s2x": "৭ সেকেন্ড চুপ থাকলে শেষ বিডের লোক খেলোয়াড় পাবে।", "s3t": "পাস করো", "s3x": "না চাইলে পাস করো, পার্স বাঁচবে।", "madefor": "জন্য বানানো", "back": "হোম", "backres": "ফল", "picktag": "দল বাছো", "pickh1": "তোমার দল", "pickh2": "বাছো", "picksub": "এই কোড দিয়েই তুমি খেলবে। বাকি তিন দল কম্পিউটার চালাবে।", "pickbtn": "অকশন শুরু করো — {c}", "picknone": "আগে দল বাছো", "pickhint": "কোড শুধু চেনার জন্য। কোনো লোগো, জার্সি নেই।", "mutechip": "আওয়াজ চালু করতে ট্যাপ করো", "baseprice": "বেস দাম", "finalprice": "শেষ দাম", "team": "দল", "boli": "এখনকার বিড", "bylead": "{c} এগিয়ে", "bystart": "শুরু হচ্ছে...", "bygone": "{c} নিয়ে নিল", "bynone": "কেউ নিচ্ছে না", "reset": "প্রতিবার বিডে ঘড়ি রিসেট", "pass": "পাস", "passsub": "তুমি এই খেলোয়াড়ে নেই", "feed": "অকশন ফিড", "feedph": "প্রথম লট আসছে...", "empty": "খালি", "r_bat": "ব্যাটসম্যান", "r_bowl": "বোলার", "r_all": "অলরাউন্ডার", "r_wk": "উইকেটকিপার", "lot": "লট {n} / {t}", "unsoldround": "আনসোল্ড রাউন্ড", "c_finish": "অকশন শেষ", "c_tie": "অকশন সমান", "c_win": "অকশন জিতেছ", "c_lose": "অকশন হেরেছ", "t_win": "তুমি জিতেছ", "t_tie": "সমান হয়েছে", "t_code": "{c} জিতেছে", "s_win": "সবচেয়ে বেশি দলীয় স্কোর — {n}।", "s_tie": "টপ স্কোর {b}, দু'দল সমান।", "s_lose": "টপ স্কোর {b} — তোমার {n}।", "avg": "গড় রেটিং {a} · {n} জন", "topscore": "সর্বোচ্চ স্কোর", "bd1": "দলীয় রেটিং পয়েন্ট", "bd2": "ব্যালান্স ({n}/4 ভূমিকা)", "bd3": "বাঁচানো টাকা {m}", "total": "মোট", "spent": "{m} খরচ", "room": "রুম", "score": "স্কোর", "trade": "ট্রেড করো", "again": "আবার খেলো", "home": "হোম", "tradetag": "ট্রেড", "pay": "টাকাও দেবে", "trbtn": "দুই দিকে একজন করে বাছো", "trbtn2": "ট্রেড করো — {a} / {b}", "nopurse": "পার্সে এত টাকা নেই", "reject": "{c} রাজি নয়, একটু ভালো অফার দাও", "accept": "{c} রাজি — {a} গেল, {b} এল", "you": "তুমি", "rival": "প্রতিদ্বন্দ্বী", "passout": "তুমি এই খেলোয়াড় থেকে বাদ — {c} এগিয়ে", "unsoldtoast": "{n} আনসোল্ড — শেষে ফিরে আসবে", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "তোমার: {n} — {c} {m}", "clearh": "হিস্টরি মুছো", "cleared": "হিস্টরি মুছে গেছে", "histempty": "এখনও কোনো গেম খেলা হয়নি। প্রথম অকশন শুরু করো!", "win1": "জয়", "lose1": "হার", "langtag": "ভাষা", "langtitle": "ভাষা বাছো", "langnote": "ধারাভাষ্যকারের গলা এখন হিন্দিতেই থাকবে।", "langbtn": "ভাষা"}, "te": {"pill": "ఆక్షన్ గేమ్", "h1": "క్రికెట్", "h2": "ఆక్షన్ 5v5", "sub": "కంప్యూటర్‌తో బిడ్ పోరు. ₹50 కోట్ల పర్స్, 5 ఆటగాళ్లు, 7 సెకన్ల గడియారం. బిడ్ చేయి, జట్టు కట్టు, గెలుచుకో.", "purse": "పర్స్", "base": "బేస్", "squad": "జట్టు", "clock": "గడియారం", "best": "బెస్ట్ స్కోర్", "streak": "స్ట్రీక్", "games": "గేమ్‌లు", "start": "కొత్త ఆక్షన్ మొదలుపెట్టు", "mygames": "నా గేమ్‌లు", "hint": "నీ ఫోన్‌లోనే సేవ్ అవుతుంది. లాగిన్ లేదు, డబ్బు లేదు.", "how": "ఎలా ఆడాలి", "s1t": "బిడ్ చేయి", "s1x": "+25 L, +50 L లేదా +1 Cr నొక్కు. ప్రతి నొక్కుడుకి ధర పెరుగుతుంది.", "s2t": "గడియారం చూడు", "s2x": "7 సెకన్లు మౌనంగా ఉంటే చివరి బిడ్ వాళ్లకి ఆటగాడు దక్కుతాడు.", "s3t": "పాస్ చేయి", "s3x": "వద్దనుకుంటే పాస్ చేయి, పర్స్ మిగులుతుంది.", "madefor": "కోసం తయారు", "back": "హోమ్", "backres": "ఫలితం", "picktag": "జట్టు ఎంచుకో", "pickh1": "నీ జట్టు", "pickh2": "ఎంచుకో", "picksub": "ఈ కోడ్‌తో నువ్వు ఆడతావు. మిగతా మూడు జట్లను కంప్యూటర్ నడుపుతుంది.", "pickbtn": "ఆక్షన్ మొదలుపెట్టు — {c}", "picknone": "ముందు జట్టు ఎంచుకో", "pickhint": "కోడ్ గుర్తింపు కోసమే. లోగో లేదు, జెర్సీ లేదు.", "mutechip": "శబ్దం ఆన్ చేయడానికి నొక్కు", "baseprice": "బేస్ ధర", "finalprice": "ఫైనల్ ధర", "team": "జట్టు", "boli": "ఇప్పటి బిడ్", "bylead": "{c} ముందుంది", "bystart": "మొదలవుతోంది...", "bygone": "{c} తీసుకుంది", "bynone": "ఎవరూ తీసుకోవట్లేదు", "reset": "ప్రతి బిడ్‌కి గడియారం రీసెట్", "pass": "పాస్", "passsub": "నువ్వు ఈ ఆటగాడిలో లేవు", "feed": "ఆక్షన్ ఫీడ్", "feedph": "మొదటి లాట్ వస్తోంది...", "empty": "ఖాళీ", "r_bat": "బ్యాట్స్‌మన్", "r_bowl": "బౌలర్", "r_all": "ఆల్‌రౌండర్", "r_wk": "వికెట్‌కీపర్", "lot": "లాట్ {n} / {t}", "unsoldround": "అన్‌సోల్డ్ రౌండ్", "c_finish": "ఆక్షన్ ముగిసింది", "c_tie": "ఆక్షన్ సమం", "c_win": "ఆక్షన్ గెలిచావు", "c_lose": "ఆక్షన్ ఓడిపోయావు", "t_win": "నువ్వు గెలిచావు", "t_tie": "సమంగా ముగిసింది", "t_code": "{c} గెలిచింది", "s_win": "అత్యధిక జట్టు స్కోర్ — {n}.", "s_tie": "టాప్ స్కోర్ {b}, రెండు జట్లు సమం.", "s_lose": "టాప్ స్కోర్ {b} — నీది {n}.", "avg": "సగటు రేటింగ్ {a} · {n} మంది", "topscore": "అత్యధిక స్కోర్", "bd1": "జట్టు రేటింగ్ పాయింట్లు", "bd2": "బ్యాలెన్స్ ({n}/4 రోల్స్)", "bd3": "మిగిలిన డబ్బు {m}", "total": "మొత్తం", "spent": "{m} ఖర్చు", "room": "రూమ్", "score": "స్కోర్", "trade": "ట్రేడ్ చేయి", "again": "మళ్లీ ఆడు", "home": "హోమ్", "tradetag": "ట్రేడ్", "pay": "డబ్బు కూడా ఇస్తాడు", "trbtn": "రెండు వైపులా ఒక ఆటగాడిని ఎంచుకో", "trbtn2": "ట్రేడ్ చేయి — {a} / {b}", "nopurse": "పర్స్‌లో అంత డబ్బు లేదు", "reject": "{c} ఒప్పుకోవట్లేదు, కొంచెం మంచి ఆఫర్ ఇవ్వు", "accept": "{c} ఒప్పుకుంది — {a} వెళ్లాడు, {b} వచ్చాడు", "you": "నువ్వు", "rival": "ప్రత్యర్థి", "passout": "నువ్వు ఈ ఆటగాడి నుంచి బయట — {c} ముందుంది", "unsoldtoast": "{n} అన్‌సోల్డ్ — చివర్లో తిరిగి వస్తాడు", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "నీది: {n} — {c} {m}", "clearh": "హిస్టరీ తుడిచెయ్", "cleared": "హిస్టరీ తుడిచింది", "histempty": "ఇంకా గేమ్ ఆడలేదు. మొదటి ఆక్షన్ మొదలుపెట్టు!", "win1": "గెలుపు", "lose1": "ఓటమి", "langtag": "భాష", "langtitle": "భాష ఎంచుకో", "langnote": "కామెంటేటర్ గొంతు ఇప్పుడు హిందీలోనే ఉంటుంది.", "langbtn": "భాష"}, "ta": {"pill": "ஆக்ஷன் கேம்", "h1": "கிரிக்கெட்", "h2": "ஆக்ஷன் 5v5", "sub": "கணினியுடன் ஏலப் போட்டி. ₹50 கோடி பர்ஸ், 5 வீரர்கள், 7 வினாடி கடிகாரம். ஏலம் போடு, அணி கட்டு, வெற்றி பெறு.", "purse": "பர்ஸ்", "base": "பேஸ்", "squad": "அணி", "clock": "கடிகாரம்", "best": "சிறந்த ஸ்கோர்", "streak": "ஸ்ட்ரீக்", "games": "கேம்கள்", "start": "புதிய ஏலம் தொடங்கு", "mygames": "என் கேம்கள்", "hint": "உன் போனில் மட்டுமே சேமிக்கும். லாகின் இல்லை, பணம் இல்லை.", "how": "எப்படி விளையாடுவது", "s1t": "ஏலம் போடு", "s1x": "+25 L, +50 L அல்லது +1 Cr தட்டு. ஒவ்வொரு தட்டிலும் விலை ஏறும்.", "s2t": "கடிகாரம் பார்", "s2x": "7 வினாடி அமைதியாக இருந்தால் கடைசி ஏலம் போட்டவருக்கு வீரர்.", "s3t": "பாஸ் செய்", "s3x": "வேண்டாம் என்றால் பாஸ் செய், பர்ஸ் மிச்சம்.", "madefor": "க்காக", "back": "முகப்பு", "backres": "முடிவு", "picktag": "அணியைத் தேர்வு செய்", "pickh1": "உன் அணி", "pickh2": "தேர்வு செய்", "picksub": "இந்தக் கோடில் நீ விளையாடுவாய். மற்ற மூன்று அணிகளை கணினி நடத்தும்.", "pickbtn": "ஏலம் தொடங்கு — {c}", "picknone": "முதலில் அணியைத் தேர்வு செய்", "pickhint": "கோடு அடையாளத்துக்கு மட்டும். லோகோ இல்லை, ஜெர்சி இல்லை.", "mutechip": "ஒலியை இயக்க தட்டு", "baseprice": "பேஸ் விலை", "finalprice": "இறுதி விலை", "team": "அணி", "boli": "இப்போதைய ஏலம்", "bylead": "{c} முன்னிலையில்", "bystart": "தொடங்குகிறது...", "bygone": "{c} எடுத்தது", "bynone": "யாரும் எடுக்கவில்லை", "reset": "ஒவ்வொரு ஏலத்திலும் கடிகாரம் ரீசெட்", "pass": "பாஸ்", "passsub": "நீ இந்த வீரரில் இல்லை", "feed": "ஆக்ஷன் ஃபீட்", "feedph": "முதல் லாட் வருகிறது...", "empty": "காலி", "r_bat": "பேட்டர்", "r_bowl": "பவுலர்", "r_all": "ஆல்ரவுண்டர்", "r_wk": "விக்கெட் கீப்பர்", "lot": "லாட் {n} / {t}", "unsoldround": "அன்சோல்டு சுற்று", "c_finish": "ஏலம் முடிந்தது", "c_tie": "ஏலம் சமம்", "c_win": "ஏலம் வென்றாய்", "c_lose": "ஏலம் தோற்றாய்", "t_win": "நீ வெற்றி பெற்றாய்", "t_tie": "சமமாக முடிந்தது", "t_code": "{c} வென்றது", "s_win": "அதிக அணி ஸ்கோர் — {n}.", "s_tie": "டாப் ஸ்கோர் {b}, இரு அணிகளும் சமம்.", "s_lose": "டாப் ஸ்கோர் {b} — உன்னுடையது {n}.", "avg": "சராசரி ரேட்டிங் {a} · {n} வீரர்கள்", "topscore": "அதிக ஸ்கோர்", "bd1": "அணி ரேட்டிங் புள்ளிகள்", "bd2": "பேலன்ஸ் ({n}/4 ரோல்)", "bd3": "மிச்சம் {m}", "total": "மொத்தம்", "spent": "{m} செலவு", "room": "ரூம்", "score": "ஸ்கோர்", "trade": "டிரேட் செய்", "again": "மீண்டும் விளையாடு", "home": "முகப்பு", "tradetag": "டிரேட்", "pay": "பணமும் தருவான்", "trbtn": "இரு பக்கமும் ஒரு வீரரைத் தேர்வு செய்", "trbtn2": "டிரேட் செய் — {a} / {b}", "nopurse": "பர்ஸில் அவ்வளவு பணம் இல்லை", "reject": "{c} ஒப்புக்கொள்ளவில்லை, சற்று நல்ல ஆஃபர் கொடு", "accept": "{c} ஒப்புக்கொண்டது — {a} போனான், {b} வந்தான்", "you": "நீ", "rival": "எதிரணி", "passout": "நீ இந்த வீரரை விட்டுவிட்டாய் — {c} முன்னிலையில்", "unsoldtoast": "{n} அன்சோல்டு — கடைசியில் திரும்பி வருவான்", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "உன்னுடையது: {n} — {c} {m}", "clearh": "ஹிஸ்டரி அழி", "cleared": "ஹிஸ்டரி அழிக்கப்பட்டது", "histempty": "இன்னும் கேம் இல்லை. முதல் ஏலத்தைத் தொடங்கு!", "win1": "வெற்றி", "lose1": "தோல்வி", "langtag": "மொழி", "langtitle": "மொழியைத் தேர்வு செய்", "langnote": "வர்ணனையாளர் குரல் இப்போது இந்தியிலேயே இருக்கும்.", "langbtn": "மொழி"}, "kn": {"pill": "ಆಕ್ಷನ್ ಗೇಮ್", "h1": "ಕ್ರಿಕೆಟ್", "h2": "ಆಕ್ಷನ್ 5v5", "sub": "ಕಂಪ್ಯೂಟರ್ ಜೊತೆ ಬಿಡ್ ಸೆಣಸಾಟ. ₹50 ಕೋಟಿ ಪರ್ಸ್, 5 ಆಟಗಾರರು, 7 ಸೆಕೆಂಡ್ ಗಡಿಯಾರ. ಬಿಡ್ ಮಾಡು, ತಂಡ ಕಟ್ಟು, ಗೆಲ್ಲು.", "purse": "ಪರ್ಸ್", "base": "ಬೇಸ್", "squad": "ತಂಡ", "clock": "ಗಡಿಯಾರ", "best": "ಅತ್ಯುತ್ತಮ ಸ್ಕೋರ್", "streak": "ಸ್ಟ್ರೀಕ್", "games": "ಗೇಮ್‌ಗಳು", "start": "ಹೊಸ ಆಕ್ಷನ್ ಶುರು ಮಾಡು", "mygames": "ನನ್ನ ಗೇಮ್‌ಗಳು", "hint": "ನಿನ್ನ ಫೋನ್‌ನಲ್ಲೇ ಸೇವ್ ಆಗುತ್ತದೆ. ಲಾಗಿನ್ ಇಲ್ಲ, ಹಣ ಇಲ್ಲ.", "how": "ಹೇಗೆ ಆಡುವುದು", "s1t": "ಬಿಡ್ ಮಾಡು", "s1x": "+25 L, +50 L ಅಥವಾ +1 Cr ಒತ್ತು. ಪ್ರತಿ ಒತ್ತಿಗೂ ಬೆಲೆ ಏರುತ್ತದೆ.", "s2t": "ಗಡಿಯಾರ ನೋಡು", "s2x": "7 ಸೆಕೆಂಡ್ ಸುಮ್ಮನಿದ್ದರೆ ಕೊನೆಯ ಬಿಡ್ ಮಾಡಿದವರಿಗೆ ಆಟಗಾರ.", "s3t": "ಪಾಸ್ ಮಾಡು", "s3x": "ಬೇಡ ಅನಿಸಿದರೆ ಪಾಸ್ ಮಾಡು, ಪರ್ಸ್ ಉಳಿಯುತ್ತದೆ.", "madefor": "ಗಾಗಿ", "back": "ಹೋಮ್", "backres": "ಫಲಿತಾಂಶ", "picktag": "ತಂಡ ಆರಿಸು", "pickh1": "ನಿನ್ನ ತಂಡ", "pickh2": "ಆರಿಸು", "picksub": "ಈ ಕೋಡ್‌ನಿಂದ ನೀನು ಆಡುತ್ತೀಯ. ಉಳಿದ ಮೂರು ತಂಡಗಳನ್ನು ಕಂಪ್ಯೂಟರ್ ನಡೆಸುತ್ತದೆ.", "pickbtn": "ಆಕ್ಷನ್ ಶುರು ಮಾಡು — {c}", "picknone": "ಮೊದಲು ತಂಡ ಆರಿಸು", "pickhint": "ಕೋಡ್ ಬರೀ ಗುರುತಿಗೆ. ಲೋಗೋ ಇಲ್ಲ, ಜರ್ಸಿ ಇಲ್ಲ.", "mutechip": "ಶಬ್ದ ಆನ್ ಮಾಡಲು ಒತ್ತು", "baseprice": "ಬೇಸ್ ಬೆಲೆ", "finalprice": "ಅಂತಿಮ ಬೆಲೆ", "team": "ತಂಡ", "boli": "ಈಗಿನ ಬಿಡ್", "bylead": "{c} ಮುಂದಿದೆ", "bystart": "ಶುರುವಾಗುತ್ತಿದೆ...", "bygone": "{c} ತಗೊಂಡಿತು", "bynone": "ಯಾರೂ ತಗೊಳ್ತಿಲ್ಲ", "reset": "ಪ್ರತಿ ಬಿಡ್‌ಗೆ ಗಡಿಯಾರ ರೀಸೆಟ್", "pass": "ಪಾಸ್", "passsub": "ನೀನು ಈ ಆಟಗಾರನಿಂದ ಹೊರಗೆ", "feed": "ಆಕ್ಷನ್ ಫೀಡ್", "feedph": "ಮೊದಲ ಲಾಟ್ ಬರುತ್ತಿದೆ...", "empty": "ಖಾಲಿ", "r_bat": "ಬ್ಯಾಟ್ಸ್‌ಮನ್", "r_bowl": "ಬೌಲರ್", "r_all": "ಆಲ್‌ರೌಂಡರ್", "r_wk": "ವಿಕೆಟ್‌ಕೀಪರ್", "lot": "ಲಾಟ್ {n} / {t}", "unsoldround": "ಅನ್‌ಸೋಲ್ಡ್ ಸುತ್ತು", "c_finish": "ಆಕ್ಷನ್ ಮುಗೀತು", "c_tie": "ಆಕ್ಷನ್ ಸಮ", "c_win": "ಆಕ್ಷನ್ ಗೆದ್ದೆ", "c_lose": "ಆಕ್ಷನ್ ಸೋತೆ", "t_win": "ನೀನು ಗೆದ್ದೆ", "t_tie": "ಸಮವಾಯ್ತು", "t_code": "{c} ಗೆದ್ದಿತು", "s_win": "ಅತಿ ಹೆಚ್ಚು ತಂಡ ಸ್ಕೋರ್ — {n}.", "s_tie": "ಟಾಪ್ ಸ್ಕೋರ್ {b}, ಎರಡು ತಂಡ ಸಮ.", "s_lose": "ಟಾಪ್ ಸ್ಕೋರ್ {b} — ನಿನ್ನದು {n}.", "avg": "ಸರಾಸರಿ ರೇಟಿಂಗ್ {a} · {n} ಆಟಗಾರರು", "topscore": "ಅತಿ ಹೆಚ್ಚು ಸ್ಕೋರ್", "bd1": "ತಂಡ ರೇಟಿಂಗ್ ಅಂಕ", "bd2": "ಬ್ಯಾಲೆನ್ಸ್ ({n}/4 ರೋಲ್)", "bd3": "ಉಳಿದ ಹಣ {m}", "total": "ಒಟ್ಟು", "spent": "{m} ಖರ್ಚು", "room": "ರೂಮ್", "score": "ಸ್ಕೋರ್", "trade": "ಟ್ರೇಡ್ ಮಾಡು", "again": "ಮತ್ತೆ ಆಡು", "home": "ಹೋಮ್", "tradetag": "ಟ್ರೇಡ್", "pay": "ಹಣವೂ ಕೊಡುತ್ತಾನೆ", "trbtn": "ಎರಡೂ ಕಡೆ ಒಬ್ಬ ಆಟಗಾರನನ್ನು ಆರಿಸು", "trbtn2": "ಟ್ರೇಡ್ ಮಾಡು — {a} / {b}", "nopurse": "ಪರ್ಸ್‌ನಲ್ಲಿ ಅಷ್ಟು ಹಣ ಇಲ್ಲ", "reject": "{c} ಒಪ್ಪುತ್ತಿಲ್ಲ, ಸ್ವಲ್ಪ ಒಳ್ಳೆಯ ಆಫರ್ ಕೊಡು", "accept": "{c} ಒಪ್ಪಿತು — {a} ಹೋದ, {b} ಬಂದ", "you": "ನೀನು", "rival": "ಎದುರಾಳಿ", "passout": "ನೀನು ಈ ಆಟಗಾರನಿಂದ ಹೊರಗೆ — {c} ಮುಂದಿದೆ", "unsoldtoast": "{n} ಅನ್‌ಸೋಲ್ಡ್ — ಕೊನೆಗೆ ವಾಪಸ್ ಬರುತ್ತಾನೆ", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "ನಿನ್ನದು: {n} — {c} {m}", "clearh": "ಹಿಸ್ಟರಿ ಅಳಿಸು", "cleared": "ಹಿಸ್ಟರಿ ಅಳಿಸಲಾಗಿದೆ", "histempty": "ಇನ್ನೂ ಗೇಮ್ ಇಲ್ಲ. ಮೊದಲ ಆಕ್ಷನ್ ಶುರು ಮಾಡು!", "win1": "ಗೆಲುವು", "lose1": "ಸೋಲು", "langtag": "ಭಾಷೆ", "langtitle": "ಭಾಷೆ ಆರಿಸು", "langnote": "ಕಾಮೆಂಟೇಟರ್ ಧ್ವನಿ ಸದ್ಯ ಹಿಂದಿಯಲ್ಲೇ ಇರುತ್ತದೆ.", "langbtn": "ಭಾಷೆ"}, "gu": {"pill": "ઓક્શન ગેમ", "h1": "ક્રિકેટ", "h2": "ઓક્શન 5v5", "sub": "કોમ્પ્યુટર સામે બોલીની જંગ. ₹50 કરોડ પર્સ, 5 ખેલાડી, 7 સેકન્ડની ઘડિયાળ. બોલી લગાવો, ટીમ બનાવો, જીતો.", "purse": "પર્સ", "base": "બેઝ", "squad": "ટીમ", "clock": "ઘડિયાળ", "best": "બેસ્ટ સ્કોર", "streak": "સ્ટ્રીક", "games": "ગેમ", "start": "નવું ઓક્શન શરૂ કરો", "mygames": "મારી ગેમ", "hint": "ફક્ત તમારા ફોનમાં સેવ થાય છે. લોગિન નહીં, પૈસા નહીં.", "how": "કેવી રીતે રમવું", "s1t": "બોલી લગાવો", "s1x": "+25 L, +50 L કે +1 Cr દબાવો. દરેક દબાવવાથી ભાવ વધે.", "s2t": "ઘડિયાળ જુઓ", "s2x": "7 સેકન્ડ ચૂપ રહેશો તો છેલ્લી બોલી વાળાને ખેલાડી મળશે.", "s3t": "પાસ કરો", "s3x": "નથી જોઈતો તો પાસ કરો, પર્સ બચશે.", "madefor": "માટે બનાવ્યું", "back": "હોમ", "backres": "પરિણામ", "picktag": "ટીમ પસંદ કરો", "pickh1": "તમારી ટીમ", "pickh2": "પસંદ કરો", "picksub": "આ કોડથી તમે રમશો. બાકીની ત્રણ ટીમ કોમ્પ્યુટર ચલાવશે.", "pickbtn": "ઓક્શન શરૂ કરો — {c}", "picknone": "પહેલા ટીમ પસંદ કરો", "pickhint": "કોડ ફક્ત ઓળખ માટે. લોગો નહીં, જર્સી નહીં.", "mutechip": "અવાજ ચાલુ કરવા ટેપ કરો", "baseprice": "બેઝ કિંમત", "finalprice": "અંતિમ કિંમત", "team": "ટીમ", "boli": "હાલની બોલી", "bylead": "{c} આગળ છે", "bystart": "શરૂ થઈ રહી છે...", "bygone": "{c} લઈ ગયું", "bynone": "કોઈ લેતું નથી", "reset": "દરેક બોલી પર ઘડિયાળ રીસેટ", "pass": "પાસ", "passsub": "તમે આ ખેલાડીમાં નથી", "feed": "ઓક્શન ફીડ", "feedph": "પહેલો લોટ આવી રહ્યો છે...", "empty": "ખાલી", "r_bat": "બેટ્સમેન", "r_bowl": "બોલર", "r_all": "ઓલરાઉન્ડર", "r_wk": "વિકેટકીપર", "lot": "લોટ {n} / {t}", "unsoldround": "અનસોલ્ડ રાઉન્ડ", "c_finish": "ઓક્શન પૂરું", "c_tie": "ઓક્શન બરાબર", "c_win": "ઓક્શન જીત્યું", "c_lose": "ઓક્શન હાર્યું", "t_win": "તમે જીત્યા", "t_tie": "બરાબર થઈ ગયું", "t_code": "{c} જીત્યું", "s_win": "સૌથી વધુ ટીમ સ્કોર — {n}.", "s_tie": "ટોપ સ્કોર {b}, બે ટીમ બરાબર.", "s_lose": "ટોપ સ્કોર {b} — તમારો {n}.", "avg": "સરેરાશ રેટિંગ {a} · {n} ખેલાડી", "topscore": "સૌથી વધુ સ્કોર", "bd1": "ટીમ રેટિંગ પોઈન્ટ", "bd2": "બેલેન્સ ({n}/4 રોલ)", "bd3": "બચેલા પૈસા {m}", "total": "કુલ", "spent": "{m} ખર્ચ", "room": "રૂમ", "score": "સ્કોર", "trade": "ટ્રેડ કરો", "again": "ફરી રમો", "home": "હોમ", "tradetag": "ટ્રેડ", "pay": "પૈસા પણ આપશે", "trbtn": "બંને બાજુ એક ખેલાડી પસંદ કરો", "trbtn2": "ટ્રેડ કરો — {a} / {b}", "nopurse": "પર્સમાં એટલા પૈસા નથી", "reject": "{c} માનતું નથી, થોડો સારો ઓફર આપો", "accept": "{c} માની ગયું — {a} ગયો, {b} આવ્યો", "you": "તમે", "rival": "રાઇવલ", "passout": "તમે આ ખેલાડીમાંથી હટ્યા — {c} આગળ", "unsoldtoast": "{n} અનસોલ્ડ — અંતે પાછો આવશે", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "તમારો: {n} — {c} {m}", "clearh": "હિસ્ટ્રી સાફ કરો", "cleared": "હિસ્ટ્રી સાફ થઈ", "histempty": "હજી કોઈ ગેમ નથી રમ્યા. પહેલું ઓક્શન શરૂ કરો!", "win1": "જીત", "lose1": "હાર", "langtag": "ભાષા", "langtitle": "ભાષા પસંદ કરો", "langnote": "કોમેન્ટેટરનો અવાજ હાલ હિન્દીમાં જ રહેશે.", "langbtn": "ભાષા"}, "ml": {"pill": "ഓക്ഷൻ ഗെയിം", "h1": "ക്രിക്കറ്റ്", "h2": "ഓക്ഷൻ 5v5", "sub": "കമ്പ്യൂട്ടറിനെതിരെ ബിഡ് യുദ്ധം. ₹50 കോടി പേഴ്സ്, 5 താരങ്ങൾ, 7 സെക്കൻഡ് ക്ലോക്ക്. ബിഡ് ചെയ്യൂ, ടീം ഉണ്ടാക്കൂ, ജയിക്കൂ.", "purse": "പേഴ്സ്", "base": "ബേസ്", "squad": "ടീം", "clock": "ക്ലോക്ക്", "best": "ബെസ്റ്റ് സ്കോർ", "streak": "സ്ട്രീക്ക്", "games": "ഗെയിമുകൾ", "start": "പുതിയ ഓക്ഷൻ തുടങ്ങൂ", "mygames": "എന്റെ ഗെയിമുകൾ", "hint": "നിങ്ങളുടെ ഫോണിൽ മാത്രം സേവ് ചെയ്യും. ലോഗിൻ ഇല്ല, പണം ഇല്ല.", "how": "എങ്ങനെ കളിക്കാം", "s1t": "ബിഡ് ചെയ്യൂ", "s1x": "+25 L, +50 L അല്ലെങ്കിൽ +1 Cr അമർത്തൂ. ഓരോ അമർത്തലിലും വില കൂടും.", "s2t": "ക്ലോക്ക് നോക്കൂ", "s2x": "7 സെക്കൻഡ് മിണ്ടാതിരുന്നാൽ അവസാന ബിഡ് ഉള്ളയാൾക്ക് താരം.", "s3t": "പാസ് ചെയ്യൂ", "s3x": "വേണ്ടെങ്കിൽ പാസ് ചെയ്യൂ, പേഴ്സ് ബാക്കി.", "madefor": "വേണ്ടി", "back": "ഹോം", "backres": "ഫലം", "picktag": "ടീം തിരഞ്ഞെടുക്കൂ", "pickh1": "നിങ്ങളുടെ ടീം", "pickh2": "തിരഞ്ഞെടുക്കൂ", "picksub": "ഈ കോഡിൽ നിങ്ങൾ കളിക്കും. ബാക്കി മൂന്ന് ടീമുകൾ കമ്പ്യൂട്ടർ നടത്തും.", "pickbtn": "ഓക്ഷൻ തുടങ്ങൂ — {c}", "picknone": "ആദ്യം ടീം തിരഞ്ഞെടുക്കൂ", "pickhint": "കോഡ് വെറും അടയാളത്തിന്. ലോഗോ ഇല്ല, ജേഴ്സി ഇല്ല.", "mutechip": "ശബ്ദം ഓൺ ചെയ്യാൻ ടാപ്പ് ചെയ്യൂ", "baseprice": "ബേസ് വില", "finalprice": "അവസാന വില", "team": "ടീം", "boli": "ഇപ്പോഴത്തെ ബിഡ്", "bylead": "{c} മുന്നിൽ", "bystart": "തുടങ്ങുന്നു...", "bygone": "{c} എടുത്തു", "bynone": "ആരും എടുക്കുന്നില്ല", "reset": "ഓരോ ബിഡിലും ക്ലോക്ക് റീസെറ്റ്", "pass": "പാസ്", "passsub": "നിങ്ങൾ ഈ താരത്തിൽ ഇല്ല", "feed": "ഓക്ഷൻ ഫീഡ്", "feedph": "ആദ്യ ലോട്ട് വരുന്നു...", "empty": "ഒഴിഞ്ഞത്", "r_bat": "ബാറ്റ്സ്മാൻ", "r_bowl": "ബൗളർ", "r_all": "ഓൾറൗണ്ടർ", "r_wk": "വിക്കറ്റ് കീപ്പർ", "lot": "ലോട്ട് {n} / {t}", "unsoldround": "അൺസോൾഡ് റൗണ്ട്", "c_finish": "ഓക്ഷൻ കഴിഞ്ഞു", "c_tie": "ഓക്ഷൻ സമം", "c_win": "ഓക്ഷൻ ജയിച്ചു", "c_lose": "ഓക്ഷൻ തോറ്റു", "t_win": "നിങ്ങൾ ജയിച്ചു", "t_tie": "സമമായി", "t_code": "{c} ജയിച്ചു", "s_win": "ഏറ്റവും ഉയർന്ന ടീം സ്കോർ — {n}.", "s_tie": "ടോപ് സ്കോർ {b}, രണ്ട് ടീം സമം.", "s_lose": "ടോപ് സ്കോർ {b} — നിങ്ങളുടേത് {n}.", "avg": "ശരാശരി റേറ്റിംഗ് {a} · {n} പേർ", "topscore": "ഏറ്റവും ഉയർന്ന സ്കോർ", "bd1": "ടീം റേറ്റിംഗ് പോയിന്റ്", "bd2": "ബാലൻസ് ({n}/4 റോൾ)", "bd3": "ബാക്കി പണം {m}", "total": "ആകെ", "spent": "{m} ചെലവ്", "room": "റൂം", "score": "സ്കോർ", "trade": "ട്രേഡ് ചെയ്യൂ", "again": "വീണ്ടും കളിക്കൂ", "home": "ഹോം", "tradetag": "ട്രേഡ്", "pay": "പണവും തരും", "trbtn": "ഇരു വശവും ഒരു താരത്തെ തിരഞ്ഞെടുക്കൂ", "trbtn2": "ട്രേഡ് ചെയ്യൂ — {a} / {b}", "nopurse": "പേഴ്സിൽ അത്ര പണമില്ല", "reject": "{c} സമ്മതിക്കുന്നില്ല, കുറച്ച് നല്ല ഓഫർ കൊടുക്കൂ", "accept": "{c} സമ്മതിച്ചു — {a} പോയി, {b} വന്നു", "you": "നിങ്ങൾ", "rival": "എതിരാളി", "passout": "നിങ്ങൾ ഈ താരത്തിൽ നിന്ന് പുറത്ത് — {c} മുന്നിൽ", "unsoldtoast": "{n} അൺസോൾഡ് — അവസാനം തിരികെ വരും", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "നിങ്ങളുടേത്: {n} — {c} {m}", "clearh": "ഹിസ്റ്ററി മായ്ക്കൂ", "cleared": "ഹിസ്റ്ററി മായ്ത്തു", "histempty": "ഇതുവരെ ഗെയിം ഇല്ല. ആദ്യ ഓക്ഷൻ തുടങ്ങൂ!", "win1": "ജയം", "lose1": "തോൽവി", "langtag": "ഭാഷ", "langtitle": "ഭാഷ തിരഞ്ഞെടുക്കൂ", "langnote": "കമന്റേറ്ററുടെ ശബ്ദം ഇപ്പോൾ ഹിന്ദിയിൽ തന്നെ.", "langbtn": "ഭാഷ"}, "pa": {"pill": "ਐਕਸ਼ਨ ਗੇਮ", "h1": "ਕ੍ਰਿਕਟ", "h2": "ਐਕਸ਼ਨ 5v5", "sub": "ਕੰਪਿਊਟਰ ਨਾਲ ਬੋਲੀ ਦੀ ਜੰਗ। ₹50 ਕਰੋੜ ਪਰਸ, 5 ਖਿਡਾਰੀ, 7 ਸਕਿੰਟ ਦੀ ਘੜੀ। ਬੋਲੀ ਲਾਓ, ਟੀਮ ਬਣਾਓ, ਜਿੱਤੋ।", "purse": "ਪਰਸ", "base": "ਬੇਸ", "squad": "ਟੀਮ", "clock": "ਘੜੀ", "best": "ਬੈਸਟ ਸਕੋਰ", "streak": "ਸਟ੍ਰੀਕ", "games": "ਗੇਮਾਂ", "start": "ਨਵੀਂ ਐਕਸ਼ਨ ਸ਼ੁਰੂ ਕਰੋ", "mygames": "ਮੇਰੀਆਂ ਗੇਮਾਂ", "hint": "ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫੋਨ ਵਿੱਚ ਸੇਵ ਹੁੰਦਾ ਹੈ। ਕੋਈ ਲੌਗਇਨ ਨਹੀਂ, ਕੋਈ ਪੈਸਾ ਨਹੀਂ।", "how": "ਕਿਵੇਂ ਖੇਡਣਾ ਹੈ", "s1t": "ਬੋਲੀ ਲਾਓ", "s1x": "+25 L, +50 L ਜਾਂ +1 Cr ਦਬਾਓ। ਹਰ ਦਬਾਅ ਨਾਲ ਭਾਅ ਵਧਦਾ ਹੈ।", "s2t": "ਘੜੀ ਦੇਖੋ", "s2x": "7 ਸਕਿੰਟ ਚੁੱਪ ਰਹੋ ਤਾਂ ਆਖਰੀ ਬੋਲੀ ਵਾਲੇ ਨੂੰ ਖਿਡਾਰੀ ਮਿਲੇਗਾ।", "s3t": "ਪਾਸ ਕਰੋ", "s3x": "ਨਹੀਂ ਚਾਹੀਦਾ ਤਾਂ ਪਾਸ ਕਰੋ, ਪਰਸ ਬਚੇਗਾ।", "madefor": "ਲਈ ਬਣਾਇਆ", "back": "ਹੋਮ", "backres": "ਨਤੀਜਾ", "picktag": "ਟੀਮ ਚੁਣੋ", "pickh1": "ਤੁਹਾਡੀ ਟੀਮ", "pickh2": "ਚੁਣੋ", "picksub": "ਇਸ ਕੋਡ ਨਾਲ ਤੁਸੀਂ ਖੇਡੋਗੇ। ਬਾਕੀ ਤਿੰਨ ਟੀਮਾਂ ਕੰਪਿਊਟਰ ਚਲਾਏਗਾ।", "pickbtn": "ਐਕਸ਼ਨ ਸ਼ੁਰੂ ਕਰੋ — {c}", "picknone": "ਪਹਿਲਾਂ ਟੀਮ ਚੁਣੋ", "pickhint": "ਕੋਡ ਸਿਰਫ਼ ਪਛਾਣ ਲਈ ਹੈ। ਕੋਈ ਲੋਗੋ ਨਹੀਂ, ਜਰਸੀ ਨਹੀਂ।", "mutechip": "ਆਵਾਜ਼ ਚਾਲੂ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ", "baseprice": "ਬੇਸ ਕੀਮਤ", "finalprice": "ਅੰਤਿਮ ਕੀਮਤ", "team": "ਟੀਮ", "boli": "ਹੁਣ ਦੀ ਬੋਲੀ", "bylead": "{c} ਅੱਗੇ ਹੈ", "bystart": "ਸ਼ੁਰੂ ਹੋ ਰਹੀ ਹੈ...", "bygone": "{c} ਲੈ ਗਈ", "bynone": "ਕੋਈ ਨਹੀਂ ਲੈ ਰਿਹਾ", "reset": "ਹਰ ਬੋਲੀ ਤੇ ਘੜੀ ਰੀਸੈਟ", "pass": "ਪਾਸ", "passsub": "ਤੁਸੀਂ ਇਸ ਖਿਡਾਰੀ ਵਿੱਚ ਨਹੀਂ", "feed": "ਐਕਸ਼ਨ ਫੀਡ", "feedph": "ਪਹਿਲਾ ਲਾਟ ਆ ਰਿਹਾ ਹੈ...", "empty": "ਖਾਲੀ", "r_bat": "ਬੱਲੇਬਾਜ਼", "r_bowl": "ਗੇਂਦਬਾਜ਼", "r_all": "ਆਲਰਾਊਂਡਰ", "r_wk": "ਵਿਕਟਕੀਪਰ", "lot": "ਲਾਟ {n} / {t}", "unsoldround": "ਅਨਸੋਲਡ ਰਾਊਂਡ", "c_finish": "ਐਕਸ਼ਨ ਖ਼ਤਮ", "c_tie": "ਐਕਸ਼ਨ ਬਰਾਬਰ", "c_win": "ਐਕਸ਼ਨ ਜਿੱਤ ਲਿਆ", "c_lose": "ਐਕਸ਼ਨ ਹਾਰ ਗਏ", "t_win": "ਤੁਸੀਂ ਜਿੱਤ ਗਏ", "t_tie": "ਬਰਾਬਰ ਹੋ ਗਿਆ", "t_code": "{c} ਜਿੱਤੀ", "s_win": "ਸਭ ਤੋਂ ਵੱਧ ਟੀਮ ਸਕੋਰ — {n}।", "s_tie": "ਟਾਪ ਸਕੋਰ {b}, ਦੋ ਟੀਮਾਂ ਬਰਾਬਰ।", "s_lose": "ਟਾਪ ਸਕੋਰ {b} — ਤੁਹਾਡਾ {n}।", "avg": "ਔਸਤ ਰੇਟਿੰਗ {a} · {n} ਖਿਡਾਰੀ", "topscore": "ਸਭ ਤੋਂ ਵੱਧ ਸਕੋਰ", "bd1": "ਟੀਮ ਰੇਟਿੰਗ ਪੁਆਇੰਟ", "bd2": "ਬੈਲੰਸ ({n}/4 ਰੋਲ)", "bd3": "ਬਚੇ ਪੈਸੇ {m}", "total": "ਕੁੱਲ", "spent": "{m} ਖਰਚ", "room": "ਰੂਮ", "score": "ਸਕੋਰ", "trade": "ਟ੍ਰੇਡ ਕਰੋ", "again": "ਫਿਰ ਖੇਡੋ", "home": "ਹੋਮ", "tradetag": "ਟ੍ਰੇਡ", "pay": "ਪੈਸੇ ਵੀ ਦੇਵੇਗਾ", "trbtn": "ਦੋਵੇਂ ਪਾਸੇ ਇੱਕ ਖਿਡਾਰੀ ਚੁਣੋ", "trbtn2": "ਟ੍ਰੇਡ ਕਰੋ — {a} / {b}", "nopurse": "ਪਰਸ ਵਿੱਚ ਓਨੇ ਪੈਸੇ ਨਹੀਂ", "reject": "{c} ਮੰਨ ਨਹੀਂ ਰਹੀ, ਥੋੜ੍ਹਾ ਬਿਹਤਰ ਆਫਰ ਦਿਓ", "accept": "{c} ਮੰਨ ਗਈ — {a} ਗਿਆ, {b} ਆਇਆ", "you": "ਤੁਸੀਂ", "rival": "ਰਾਈਵਲ", "passout": "ਤੁਸੀਂ ਇਸ ਖਿਡਾਰੀ ਤੋਂ ਹਟ ਗਏ — {c} ਅੱਗੇ", "unsoldtoast": "{n} ਅਨਸੋਲਡ — ਅੰਤ ਵਿੱਚ ਵਾਪਸ ਆਵੇਗਾ", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "ਤੁਹਾਡਾ: {n} — {c} {m}", "clearh": "ਹਿਸਟਰੀ ਸਾਫ਼ ਕਰੋ", "cleared": "ਹਿਸਟਰੀ ਸਾਫ਼ ਹੋ ਗਈ", "histempty": "ਹਾਲੇ ਕੋਈ ਗੇਮ ਨਹੀਂ ਖੇਡੀ। ਪਹਿਲੀ ਐਕਸ਼ਨ ਸ਼ੁਰੂ ਕਰੋ!", "win1": "ਜਿੱਤ", "lose1": "ਹਾਰ", "langtag": "ਭਾਸ਼ਾ", "langtitle": "ਭਾਸ਼ਾ ਚੁਣੋ", "langnote": "ਕਮੈਂਟੇਟਰ ਦੀ ਆਵਾਜ਼ ਹਾਲੇ ਹਿੰਦੀ ਵਿੱਚ ਹੀ ਰਹੇਗੀ।", "langbtn": "ਭਾਸ਼ਾ"}, "or": {"pill": "ଅକ୍ସନ ଗେମ", "h1": "କ୍ରିକେଟ", "h2": "ଅକ୍ସନ 5v5", "sub": "କମ୍ପ୍ୟୁଟର ସହ ବିଡ଼ ଲଢ଼େଇ। ₹50 କୋଟି ପର୍ସ, 5 ଖେଳାଳି, 7 ସେକେଣ୍ଡ ଘଡ଼ି। ବିଡ଼ କର, ଦଳ ତିଆରି କର, ଜିତ।", "purse": "ପର୍ସ", "base": "ବେସ", "squad": "ଦଳ", "clock": "ଘଡ଼ି", "best": "ସର୍ବୋତ୍ତମ ସ୍କୋର", "streak": "ଷ୍ଟ୍ରିକ", "games": "ଗେମ", "start": "ନୂଆ ଅକ୍ସନ ଆରମ୍ଭ କର", "mygames": "ମୋ ଗେମ", "hint": "କେବଳ ତୁମ ଫୋନରେ ସେଭ ହୁଏ। ଲଗଇନ ନାହିଁ, ଟଙ୍କା ନାହିଁ।", "how": "କେମିତି ଖେଳିବ", "s1t": "ବିଡ଼ କର", "s1x": "+25 L, +50 L କିମ୍ବା +1 Cr ଦବାଅ। ପ୍ରତି ଦବାରେ ଦାମ ବଢ଼େ।", "s2t": "ଘଡ଼ି ଦେଖ", "s2x": "7 ସେକେଣ୍ଡ ଚୁପ ରହିଲେ ଶେଷ ବିଡ଼ କରିଥିବା ଲୋକ ଖେଳାଳି ପାଇବ।", "s3t": "ପାସ କର", "s3x": "ନଚାହିଁଲେ ପାସ କର, ପର୍ସ ବଞ୍ଚିବ।", "madefor": "ପାଇଁ ତିଆରି", "back": "ହୋମ", "backres": "ଫଳାଫଳ", "picktag": "ଦଳ ବାଛ", "pickh1": "ତୁମ ଦଳ", "pickh2": "ବାଛ", "picksub": "ଏହି କୋଡ ସହ ତୁମେ ଖେଳିବ। ବାକି ତିନି ଦଳ କମ୍ପ୍ୟୁଟର ଚଳାଇବ।", "pickbtn": "ଅକ୍ସନ ଆରମ୍ଭ କର — {c}", "picknone": "ପ୍ରଥମେ ଦଳ ବାଛ", "pickhint": "କୋଡ କେବଳ ଚିହ୍ନଟ ପାଇଁ। ଲୋଗୋ ନାହିଁ, ଜର୍ସି ନାହିଁ।", "mutechip": "ସ୍ୱର ଚାଲୁ କରିବାକୁ ଟ୍ୟାପ କର", "baseprice": "ବେସ ଦାମ", "finalprice": "ଶେଷ ଦାମ", "team": "ଦଳ", "boli": "ଏବେକାର ବିଡ଼", "bylead": "{c} ଆଗରେ", "bystart": "ଆରମ୍ଭ ହେଉଛି...", "bygone": "{c} ନେଇଗଲା", "bynone": "କେହି ନେଉନାହାନ୍ତି", "reset": "ପ୍ରତି ବିଡରେ ଘଡ଼ି ରିସେଟ", "pass": "ପାସ", "passsub": "ତୁମେ ଏହି ଖେଳାଳିରେ ନାହଁ", "feed": "ଅକ୍ସନ ଫିଡ", "feedph": "ପ୍ରଥମ ଲଟ ଆସୁଛି...", "empty": "ଖାଲି", "r_bat": "ବ୍ୟାଟସମ୍ୟାନ", "r_bowl": "ବୋଲର", "r_all": "ଅଲରାଉଣ୍ଡର", "r_wk": "ୱିକେଟକିପର", "lot": "ଲଟ {n} / {t}", "unsoldround": "ଅନସୋଲ୍ଡ ରାଉଣ୍ଡ", "c_finish": "ଅକ୍ସନ ସରିଲା", "c_tie": "ଅକ୍ସନ ସମାନ", "c_win": "ଅକ୍ସନ ଜିତିଲ", "c_lose": "ଅକ୍ସନ ହାରିଲ", "t_win": "ତୁମେ ଜିତିଲ", "t_tie": "ସମାନ ହୋଇଗଲା", "t_code": "{c} ଜିତିଲା", "s_win": "ସର୍ବାଧିକ ଦଳ ସ୍କୋର — {n}।", "s_tie": "ଟପ ସ୍କୋର {b}, ଦୁଇ ଦଳ ସମାନ।", "s_lose": "ଟପ ସ୍କୋର {b} — ତୁମର {n}।", "avg": "ହାରାହାରି ରେଟିଂ {a} · {n} ଜଣ", "topscore": "ସର୍ବାଧିକ ସ୍କୋର", "bd1": "ଦଳ ରେଟିଂ ପଏଣ୍ଟ", "bd2": "ବ୍ୟାଲାନ୍ସ ({n}/4 ଭୂମିକା)", "bd3": "ବଞ୍ଚିଥିବା ଟଙ୍କା {m}", "total": "ମୋଟ", "spent": "{m} ଖର୍ଚ୍ଚ", "room": "ରୁମ", "score": "ସ୍କୋର", "trade": "ଟ୍ରେଡ କର", "again": "ପୁଣି ଖେଳ", "home": "ହୋମ", "tradetag": "ଟ୍ରେଡ", "pay": "ଟଙ୍କା ମଧ୍ୟ ଦେବ", "trbtn": "ଦୁଇ ପଟେ ଜଣେ ଖେଳାଳି ବାଛ", "trbtn2": "ଟ୍ରେଡ କର — {a} / {b}", "nopurse": "ପର୍ସରେ ସେତିକି ଟଙ୍କା ନାହିଁ", "reject": "{c} ମାନୁନାହିଁ, ଟିକେ ଭଲ ଅଫର ଦିଅ", "accept": "{c} ମାନିଗଲା — {a} ଗଲା, {b} ଆସିଲା", "you": "ତୁମେ", "rival": "ପ୍ରତିଦ୍ୱନ୍ଦୀ", "passout": "ତୁମେ ଏହି ଖେଳାଳିରୁ ବାହାରେ — {c} ଆଗରେ", "unsoldtoast": "{n} ଅନସୋଲ୍ଡ — ଶେଷରେ ଫେରିଆସିବ", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "ତୁମର: {n} — {c} {m}", "clearh": "ହିଷ୍ଟ୍ରି ସଫା କର", "cleared": "ହିଷ୍ଟ୍ରି ସଫା ହେଲା", "histempty": "ଏବେ କୌଣସି ଗେମ ନାହିଁ। ପ୍ରଥମ ଅକ୍ସନ ଆରମ୍ଭ କର!", "win1": "ଜିତ", "lose1": "ହାର", "langtag": "ଭାଷା", "langtitle": "ଭାଷା ବାଛ", "langnote": "କମେଣ୍ଟେଟରଙ୍କ ସ୍ୱର ଏବେ ହିନ୍ଦୀରେ ହିଁ ରହିବ।", "langbtn": "ଭାଷା"}, "as": {"pill": "অক্সন গেম", "h1": "ক্ৰিকেট", "h2": "অক্সন 5v5", "sub": "কম্পিউটাৰৰ সৈতে বিড যুঁজ। ₹50 কোটি পাৰ্ছ, ৫ খেলুৱৈ, ৭ ছেকেণ্ডৰ ঘড়ী। বিড কৰা, দল বনোৱা, জিকা।", "purse": "পাৰ্ছ", "base": "বেছ", "squad": "দল", "clock": "ঘড়ী", "best": "শ্ৰেষ্ঠ স্কোৰ", "streak": "ষ্ট্ৰীক", "games": "গেম", "start": "নতুন অক্সন আৰম্ভ কৰা", "mygames": "মোৰ গেম", "hint": "কেৱল তোমাৰ ফোনত ছেভ হয়। লগইন নাই, টকা নাই।", "how": "কেনেকৈ খেলিব", "s1t": "বিড কৰা", "s1x": "+25 L, +50 L বা +1 Cr টিপা। প্ৰতিবাৰ টিপিলে দাম বাঢ়ে।", "s2t": "ঘড়ী চোৱা", "s2x": "৭ ছেকেণ্ড মনে মনে থাকিলে শেষ বিড কৰাজনে খেলুৱৈ পাব।", "s3t": "পাছ কৰা", "s3x": "নালাগিলে পাছ কৰা, পাৰ্ছ বচিব।", "madefor": "বাবে", "back": "হোম", "backres": "ফলাফল", "picktag": "দল বাছা", "pickh1": "তোমাৰ দল", "pickh2": "বাছা", "picksub": "এই ক’ডেৰে তুমি খেলিবা। বাকী তিনিটা দল কম্পিউটাৰে চলাব।", "pickbtn": "অক্সন আৰম্ভ কৰা — {c}", "picknone": "প্ৰথমে দল বাছা", "pickhint": "ক’ড কেৱল চিনাক্তকৰণৰ বাবে। লোগো নাই, জাৰ্ছী নাই।", "mutechip": "শব্দ অন কৰিবলৈ টিপা", "baseprice": "বেছ দাম", "finalprice": "শেষ দাম", "team": "দল", "boli": "এতিয়াৰ বিড", "bylead": "{c} আগত", "bystart": "আৰম্ভ হৈছে...", "bygone": "{c} লৈ গ’ল", "bynone": "কোনো নলয়", "reset": "প্ৰতিটো বিডত ঘড়ী ৰিছেট", "pass": "পাছ", "passsub": "তুমি এই খেলুৱৈত নাই", "feed": "অক্সন ফীড", "feedph": "প্ৰথম লট আহি আছে...", "empty": "খালী", "r_bat": "বেটছমেন", "r_bowl": "ব’লাৰ", "r_all": "অলৰাউণ্ডাৰ", "r_wk": "উইকেটকীপাৰ", "lot": "লট {n} / {t}", "unsoldround": "আনছ’ল্ড ৰাউণ্ড", "c_finish": "অক্সন শেষ", "c_tie": "অক্সন সমান", "c_win": "অক্সন জিকা", "c_lose": "অক্সন হাৰিলা", "t_win": "তুমি জিকা", "t_tie": "সমান হ’ল", "t_code": "{c} জিকিল", "s_win": "সৰ্বাধিক দল স্কোৰ — {n}।", "s_tie": "টপ স্কোৰ {b}, দুটা দল সমান।", "s_lose": "টপ স্কোৰ {b} — তোমাৰ {n}।", "avg": "গড় ৰেটিং {a} · {n} জন", "topscore": "সৰ্বাধিক স্কোৰ", "bd1": "দল ৰেটিং পইণ্ট", "bd2": "বেলেঞ্চ ({n}/4 ভূমিকা)", "bd3": "বচোৱা টকা {m}", "total": "মুঠ", "spent": "{m} খৰচ", "room": "ৰুম", "score": "স্কোৰ", "trade": "ট্ৰেড কৰা", "again": "পুনৰ খেলা", "home": "হোম", "tradetag": "ট্ৰেড", "pay": "টকাও দিব", "trbtn": "দুয়োফালে এজন খেলুৱৈ বাছা", "trbtn2": "ট্ৰেড কৰা — {a} / {b}", "nopurse": "পাৰ্ছত সিমান টকা নাই", "reject": "{c} নামানে, অলপ ভাল অফাৰ দিয়া", "accept": "{c} মানিলে — {a} গ’ল, {b} আহিল", "you": "তুমি", "rival": "প্ৰতিদ্বন্দ্বী", "passout": "তুমি এই খেলুৱৈৰ পৰা বাহিৰ — {c} আগত", "unsoldtoast": "{n} আনছ’ল্ড — শেষত ঘূৰি আহিব", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "তোমাৰ: {n} — {c} {m}", "clearh": "হিষ্ট্ৰী মচা", "cleared": "হিষ্ট্ৰী মচা হ’ল", "histempty": "এতিয়ালৈকে গেম নাই। প্ৰথম অক্সন আৰম্ভ কৰা!", "win1": "জয়", "lose1": "পৰাজয়", "langtag": "ভাষা", "langtitle": "ভাষা বাছা", "langnote": "ধাৰাভাষ্যকাৰৰ মাত এতিয়া হিন্দীতে থাকিব।", "langbtn": "ভাষা"}, "ur": {"pill": "آکشن گیم", "h1": "کرکٹ", "h2": "آکشن 5v5", "sub": "کمپیوٹر کے ساتھ بولی کی جنگ۔ ₹50 کروڑ پرس، 5 کھلاڑی، 7 سیکنڈ کی گھڑی۔ بولی لگاؤ، ٹیم بناؤ، جیتو۔", "purse": "پرس", "base": "بیس", "squad": "ٹیم", "clock": "گھڑی", "best": "بہترین اسکور", "streak": "اسٹریک", "games": "گیمز", "start": "نیا آکشن شروع کرو", "mygames": "میرے گیمز", "hint": "صرف تمہارے فون میں محفوظ ہوتا ہے۔ کوئی لاگ ان نہیں، کوئی پیسہ نہیں۔", "how": "کیسے کھیلنا ہے", "s1t": "بولی لگاؤ", "s1x": "+25 L، +50 L یا +1 Cr دباؤ۔ ہر دبانے پر قیمت بڑھتی ہے۔", "s2t": "گھڑی دیکھو", "s2x": "7 سیکنڈ خاموش رہو تو آخری بولی والے کو کھلاڑی ملے گا۔", "s3t": "پاس کرو", "s3x": "نہیں چاہیے تو پاس کرو، پرس بچے گا۔", "madefor": "کے لیے بنایا", "back": "ہوم", "backres": "نتیجہ", "picktag": "ٹیم چنو", "pickh1": "تمہاری ٹیم", "pickh2": "چنو", "picksub": "اسی کوڈ سے تم کھیلو گے۔ باقی تین ٹیمیں کمپیوٹر چلائے گا۔", "pickbtn": "آکشن شروع کرو — {c}", "picknone": "پہلے ٹیم چنو", "pickhint": "کوڈ صرف پہچان کے لیے ہے۔ کوئی لوگو نہیں، جرسی نہیں۔", "mutechip": "آواز چالو کرنے کے لیے ٹیپ کرو", "baseprice": "بیس قیمت", "finalprice": "آخری قیمت", "team": "ٹیم", "boli": "ابھی کی بولی", "bylead": "{c} آگے ہے", "bystart": "شروع ہو رہی ہے...", "bygone": "{c} لے گئی", "bynone": "کوئی نہیں لے رہا", "reset": "ہر بولی پر گھڑی ری سیٹ", "pass": "پاس", "passsub": "تم اس کھلاڑی میں نہیں", "feed": "آکشن فیڈ", "feedph": "پہلا لاٹ آ رہا ہے...", "empty": "خالی", "r_bat": "بیٹسمین", "r_bowl": "بولر", "r_all": "آل راؤنڈر", "r_wk": "وکٹ کیپر", "lot": "لاٹ {n} / {t}", "unsoldround": "ان سولڈ راؤنڈ", "c_finish": "آکشن ختم", "c_tie": "آکشن برابر", "c_win": "آکشن جیت لیا", "c_lose": "آکشن ہار گئے", "t_win": "تم جیت گئے", "t_tie": "برابر ہو گیا", "t_code": "{c} جیتی", "s_win": "سب سے زیادہ ٹیم اسکور — {n}۔", "s_tie": "ٹاپ اسکور {b}، دو ٹیمیں برابر۔", "s_lose": "ٹاپ اسکور {b} — تمہارا {n}۔", "avg": "اوسط ریٹنگ {a} · {n} کھلاڑی", "topscore": "سب سے زیادہ اسکور", "bd1": "ٹیم ریٹنگ پوائنٹس", "bd2": "بیلنس ({n}/4 رول)", "bd3": "بچا پیسہ {m}", "total": "کل", "spent": "{m} خرچ", "room": "روم", "score": "اسکور", "trade": "ٹریڈ کرو", "again": "پھر کھیلو", "home": "ہوم", "tradetag": "ٹریڈ", "pay": "پیسہ بھی دے گا", "trbtn": "دونوں طرف ایک کھلاڑی چنو", "trbtn2": "ٹریڈ کرو — {a} / {b}", "nopurse": "پرس میں اتنا پیسہ نہیں", "reject": "{c} مان نہیں رہی، تھوڑا بہتر آفر دو", "accept": "{c} مان گئی — {a} گیا، {b} آیا", "you": "تم", "rival": "حریف", "passout": "تم اس کھلاڑی سے ہٹ گئے — {c} آگے ہے", "unsoldtoast": "{n} ان سولڈ — آخر میں واپس آئے گا", "soldtoast": "{n} — {c} {m}", "soldtoastmine": "تمہارا: {n} — {c} {m}", "clearh": "ہسٹری صاف کرو", "cleared": "ہسٹری صاف ہو گئی", "histempty": "ابھی کوئی گیم نہیں کھیلا۔ پہلا آکشن شروع کرو!", "win1": "جیت", "lose1": "ہار", "langtag": "زبان", "langtitle": "زبان چنو", "langnote": "کمنٹیٹر کی آواز ابھی ہندی میں ہی رہے گی۔", "langbtn": "زبان"}};
+let LANG='hi';
+try{ const _l=localStorage.getItem('nxauction_lang'); if(_l&&I18N[_l]) LANG=_l; }catch(e){}
+function t(k,v){
+  const d=I18N[LANG]||I18N.hi;
+  let s = (d[k]!=null) ? d[k] : (I18N.en[k]!=null ? I18N.en[k] : k);
+  if(v) s = String(s).replace(/\{(\w+)\}/g, (m,p)=> v[p]!=null ? v[p] : m);
+  return s;
+}
+function roleLabel(r){ return t('r_'+String(r||'').toLowerCase()); }
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.body.dir = (LANG==='ur') ? 'rtl' : 'ltr';
+  const set=(id,txt)=>{ const e=$(id); if(e) e.textContent=txt; };
+  set('btn-lang', t('langbtn'));
+  set('t-h1', t('h1')); set('t-h2', t('h2')); set('t-sub', t('sub'));
+  set('t-purse', t('purse')); set('t-base', t('base')); set('t-squad', t('squad')); set('t-clock', t('clock'));
+  set('t-best', t('best')); set('t-streak', t('streak')); set('t-games', t('games'));
+  set('btn-start', t('start')); set('btn-history', t('mygames'));
+  set('t-hint', t('hint')); set('t-how', t('how'));
+  set('t-s1t', t('s1t')); set('t-s1x', t('s1x')); set('t-s2t', t('s2t')); set('t-s2x', t('s2x'));
+  set('t-s3t', t('s3t')); set('t-s3x', t('s3x')); set('t-madefor', t('madefor'));
+  set('btn-pick-back', '\u2190 '+t('back')); set('t-picktag', t('picktag'));
+  set('t-pickh1', t('pickh1')); set('t-pickh2', t('pickh2')); set('t-picksub', t('picksub')); set('t-pickhint', t('pickhint'));
+  set('btn-quit', '\u2190 '+t('back'));
+  const sc=$('soundchip'); if(sc) sc.textContent='\uD83D\uDD0A '+t('mutechip');
+  set('t-baseprice', t('baseprice')); set('t-finalprice', t('finalprice')); set('t-team', t('team'));
+  set('t-reset', t('reset')); set('t-pass', t('pass')); set('t-passsub', t('passsub'));
+  set('t-feed', t('feed'));
+  set('btn-back', '\u2190 '+t('back')); set('t-mygames', t('mygames')); set('btn-clear', t('clearh'));
+  set('btn-trade-back', '\u2190 '+t('backres')); set('t-tradetag', t('tradetag')); set('t-pay', t('pay'));
+  set('btn-trade', t('trade')); set('btn-again', t('again')); set('btn-home', t('home'));
+  set('btn-lang-back', '\u2190 '+t('back')); set('t-langtag', t('langtag')); set('t-langtitle', t('langtitle')); set('t-langnote', t('langnote'));
+  const lg=$('langgrid');
+  if(lg){
+    lg.innerHTML=LANGS.map(l=>'<button class="langitem'+(l[0]===LANG?' on':'')+'" data-l="'+l[0]+'"><b>'+l[1]+'</b><span>'+l[2]+'</span></button>').join('');
+    Array.prototype.forEach.call(lg.children,b=>{ b.onclick=()=>setLang(b.getAttribute('data-l')); });
+  }
+  const ph=$('t-feedph'); if(ph) ph.textContent=t('feedph');
+  renderHomeStats();
+  if(S){
+    if(S.cur) render();
+    const pb=$('btn-pick-start'); if(pb) pb.textContent = pickedCode ? t('pickbtn',{c:pickedCode}) : t('picknone');
+    if($('scr-result').classList.contains('on')) showResult();
+    if($('scr-trade').classList.contains('on')) renderTrade();
+  }
+  if($('scr-history').classList.contains('on')) renderHistory();
+}
+function setLang(l){ if(!I18N[l]) return; LANG=l; try{localStorage.setItem('nxauction_lang',l)}catch(e){} applyLang(); }
+
 /* ================= lot flow ================= */
 function allFull(){ return S.teams.every(t=>t.players.length>=SQUAD) }
 function openCount(){ return S.teams.filter(t=>t.players.length<SQUAD).length }
@@ -639,7 +713,7 @@ function userPass(){
   if(!S.running||!S.cur||S.leader===S.me||S.passed) return;
   S.passed=true; S.outSaid[S.me]=true; render();
   playSeq(['name/'+S.teams[S.me].code,'out']);
-  toast('Tum is player se hat gaye — '+S.teams[S.leader!==null?S.leader:1].code+' aage hai',1500);
+  toast(t('passout',{c:S.teams[S.leader!==null?S.leader:1].code}),1500);
 }
 function scheduleRivals(extra){
   clearTimeout(rivalTimer);
@@ -670,14 +744,14 @@ function resolveLot(){
     S.sold={price:0,code:null,c:null};
     say('unsold'); tone(300,0.22,0.12,'triangle');
     pushFeed(p.n+' — unsold','—');
-    toast(p.n+' unsold — end mein wapas aayega',1700);
+    toast(t('unsoldtoast',{n:p.n}),1700);
   } else {
     const t=S.teams[S.leader];
     t.players.push({...p,price:S.bid}); t.purse-=S.bid;
     S.sold={price:S.bid,code:t.code,c:t.c};
     soldCall(S.bid, t.code);
     pushFeed(p.n+' — '+t.code, money(S.bid));
-    toast((t.you?'Tumhara: ':'')+p.n+' — '+t.code+' '+money(S.bid),1700);
+    toast(t(t.you?'soldtoastmine':'soldtoast',{n:p.n,c:t.code,m:money(S.bid)}),1700);
   }
   S.leader=null;
   render();                       // card par SOLD + final price + team
@@ -693,7 +767,7 @@ function dots(el,list){
   for(let i=0;i<SQUAD;i++){const d=document.createElement('i');if(i<list.length)d.className='f';el.appendChild(d)}
 }
 function squadList(el,list){
-  if(!list.length){el.innerHTML='<li><span>Khaali</span><span>-</span></li>';return}
+  if(!list.length){el.innerHTML='<li><span>'+t('empty')+'</span><span>-</span></li>';return}
   el.innerHTML=list.map(p=>'<li><span>'+p.n.split(' ')[0]+'</span><span>'+money(p.price)+'</span></li>').join('');
 }
 function pushFeed(txt,who){
@@ -717,7 +791,7 @@ function render(){
     return '<div class="rv'+(lead?' lead':'')+'"><i class="sw" style="background:'+t.c+';color:'+textOn(t.c)+'">'+t.code+'</i>'+
       '<b>'+money(t.purse)+'</b><span>'+t.players.length+'/'+SQUAD+'</span></div>';
   }).join('');
-  $('lot-label').textContent = S.round===2 ? 'Unsold Round' : ('Lot '+Math.min(S.lot,S.totalLots)+' / '+S.totalLots);
+  $('lot-label').textContent = S.round===2 ? t('unsoldround') : t('lot',{n:Math.min(S.lot,S.totalLots),t:S.totalLots});
   squadList($('you-list'),me.players);
   const p=S.cur;
   const live=!!p && S.running;
@@ -742,7 +816,7 @@ function render(){
   $('pl-avatar').innerHTML=avatarSVG(p.n,me.c);
   $('pl-name').textContent=p.n;
   $('pl-flag').innerHTML=flagSVG(p.c);
-  $('pl-role').textContent=ROLE_LABEL[p.r]||p.r;
+  $('pl-role').textContent=roleLabel(p.r);
   $('pl-country').textContent=p.c||'';
   $('pl-rating').textContent=p.rt;
   $('pl-base').textContent=money(p.b||BASE);
@@ -754,7 +828,7 @@ function render(){
   $('pl-final').textContent = sold ? (sold.price?money(sold.price):'—') : money(S.bid||(p.b||BASE));
   $('timerwrap').style.display = sold ? 'none' : '';
   $('actions').style.display = sold ? 'none' : '';
-  $('bid-lbl').textContent = sold ? (sold.code?'SOLD':'UNSOLD') : 'Abhi ki boli';
+  $('bid-lbl').textContent = sold ? (sold.code?'SOLD':'UNSOLD') : t('boli');
   const tCode = sold ? sold.code : (S.leader!==null?S.teams[S.leader].code:null);
   const tCol  = sold ? sold.c    : (S.leader!==null?S.teams[S.leader].c:null);
   $('pl-team').innerHTML = tCode
@@ -762,8 +836,8 @@ function render(){
     : '—';
   $('bid-amt').textContent=money(S.bid||(p.b||BASE));
   $('bid-by').innerHTML = sold
-      ? (sold.code ? '<b>'+sold.code+'</b> le gaya' : 'Koi nahi le raha')
-      : (S.leader!==null ? '<b>'+S.teams[S.leader].code+'</b> sabse aage' : 'Shuru ho rahi hai...');
+      ? (sold.code ? t('bygone',{c:'<b>'+sold.code+'</b>'}) : t('bynone'))
+      : (S.leader!==null ? t('bylead',{c:'<b>'+S.teams[S.leader].code+'</b>'}) : t('bystart'));
 }
 
 /* ================= score + finish ================= */
@@ -808,27 +882,27 @@ function showResult(){
   const best=Math.max.apply(null,rows.map(r=>r.s.total));
   const win=my.total===best && rows.filter(r=>r.s.total===best).length===1;
   const tie=rows.filter(r=>r.s.total===best).length>1 && my.total===best;
-  $('res-crown').textContent = tie?'AUCTION BARAABAR':(win?'AUCTION JEET LIYA':'AUCTION HAAR GAYE');
-  const t=$('res-title');
-  t.textContent = tie?'Baraabar Ho Gaya':(win?me.code+' Jeete':rows.filter(r=>r.s.total===best)[0].t.code+' Jeete');
-  t.className = win?'':'lose';
-  $('res-sub').textContent = win ? 'Sabse zyada squad score — '+my.total+'.'
-    : (tie ? 'Top score '+best+' par do teamen baraabar.' : 'Top score '+best+' — tumhara '+my.total+'.');
+  $('res-crown').textContent = tie?t('c_tie'):(win?t('c_win'):t('c_lose'));
+  const ttl=$('res-title');
+  ttl.textContent = tie? t('t_tie') : (win? t('t_code',{c:me.code}) : t('t_code',{c:rows.filter(r=>r.s.total===best)[0].t.code}));
+  ttl.className = win?'':'lose';
+  $('res-sub').textContent = win ? t('s_win',{n:my.total})
+    : (tie ? t('s_tie',{b:best}) : t('s_lose',{b:best,n:my.total}));
   $('res-you').textContent=my.total;
   $('res-ai').textContent=best;
   $('res-who-you').textContent=me.code;
-  $('res-who-ai').textContent=win||tie?'Top':rows.filter(r=>r.s.total===best)[0].t.code;
-  $('res-you-f').textContent='Avg rating '+my.avg+' · '+me.players.length+' players';
-  $('res-ai-f').textContent='Sabse zyada score';
+  $('res-who-ai').textContent=win||tie?t('topscore'):rows.filter(r=>r.s.total===best)[0].t.code;
+  $('res-you-f').textContent=t('avg',{a:my.avg,n:me.players.length});
+  $('res-ai-f').textContent=t('topscore');
   $('res-breakdown').innerHTML=
-    '<div><span>Squad rating points</span><span>'+my.ratingPts+'</span></div>'+
-    '<div><span>Balance ('+my.roles+'/4 role)</span><span>+'+my.balancePts+'</span></div>'+
-    '<div><span>Bacha paisa '+money(me.purse)+'</span><span>+'+my.pursePts+'</span></div>'+
-    '<div><span>Total</span><span>'+my.total+'</span></div>';
-  const rowHtml=(p)=>'<div class="row"><div><b>'+p[0]+'</b><span class="r">'+ROLE_LABEL[p[3]]+' · '+p[2]+'</span></div><div class="p">'+money(p[1])+'</div></div>';
-  $('res-list-you').innerHTML='<div class="hd"><span>'+me.code+'</span><span>'+money(PURSE-me.purse)+' kharch</span></div>'+
+    '<div><span>'+t('bd1')+'</span><span>'+my.ratingPts+'</span></div>'+
+    '<div><span>'+t('bd2',{n:my.roles})+'</span><span>+'+my.balancePts+'</span></div>'+
+    '<div><span>'+t('bd3',{m:money(me.purse)})+'</span><span>+'+my.pursePts+'</span></div>'+
+    '<div><span>'+t('total')+'</span><span>'+my.total+'</span></div>';
+  const rowHtml=(p)=>'<div class="row"><div><b>'+p[0]+'</b><span class="r">'+roleLabel(p[3])+' · '+p[2]+'</span></div><div class="p">'+money(p[1])+'</div></div>';
+  $('res-list-you').innerHTML='<div class="hd"><span>'+me.code+'</span><span>'+t('spent',{m:money(PURSE-me.purse)})+'</span></div>'+
     me.players.map(p=>rowHtml([p.n,p.price,p.rt,p.r])).join('');
-  $('res-list-ai').innerHTML='<div class="hd"><span>Room</span><span>score</span></div>'+
+  $('res-list-ai').innerHTML='<div class="hd"><span>'+t('room')+'</span><span>'+t('score')+'</span></div>'+
     rows.map(r=>'<div class="row'+(r.t.you?' me':'')+'"><div><b>'+r.t.code+'</b><span class="r">'+
       r.t.players.length+' players · '+money(PURSE-r.t.purse)+'</span></div><div class="p">'+r.s.total+'</div></div>').join('');
   show('scr-result');
@@ -837,12 +911,12 @@ function showResult(){
 /* ================= history ================= */
 function renderHistory(){
   const db=loadDB(), el=$('hist-list');
-  if(!db.games.length){el.innerHTML='<div class="empty">Abhi koi game nahi khela. Pehla auction shuru karo!</div>';return}
+  if(!db.games.length){el.innerHTML='<div class="empty">'+t('histempty')+'</div>';return}
   el.innerHTML=db.games.map(g=>{
     const d=new Date(g.d);
     const ds=d.getDate()+' '+d.toLocaleString('en-IN',{month:'short'})+' · '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
     return '<div class="hrow"><div><div>'+ds+'</div><div class="sc2">'+g.you+' vs '+g.ai+'</div></div>'+
-      '<div class="res '+(g.win?'w':'l')+'">'+(g.win?'Jeet':'Haar')+'</div></div>';
+      '<div class="res '+(g.win?'w':'l')+'">'+t(g.win?'win1':'lose1')+'</div></div>';
   }).join('');
 }
 
@@ -865,7 +939,7 @@ function renderTrade(){
   });
   const card=(p,side,on)=>'<button class="tcard'+(on?' on':'')+'" data-side="'+side+'" data-n="'+encodeURIComponent(p.n)+'">'+
     '<div class="tav">'+avatarSVG(p.n, side==='mine'?me.c:rv.c)+'</div>'+
-    '<div class="tn">'+p.n+'</div><div class="tm">'+(ROLE_LABEL[p.r]||p.r)+' · '+p.rt+'</div>'+
+    '<div class="tn">'+p.n+'</div><div class="tm">'+(roleLabel(p.r))+' · '+p.rt+'</div>'+
     '<div class="tp">'+money(p.price)+'</div></button>';
   $('tr-mine').innerHTML=me.players.map(p=>card(p,'mine',TR.mine&&TR.mine.n===p.n)).join('');
   $('tr-theirs').innerHTML=rv.players.map(p=>card(p,'theirs',TR.theirs&&TR.theirs.n===p.n)).join('');
@@ -886,7 +960,7 @@ function renderTrade(){
   $('tr-money').textContent=money(TR.money);
   const ready=!!(TR.mine&&TR.theirs);
   const b=$('tr-btn'); b.disabled=!ready;
-  b.textContent = ready ? ('Trade karo — '+TR.mine.n.split(' ')[0]+' / '+TR.theirs.n.split(' ')[0]) : 'Ek player dono taraf chuno';
+  b.textContent = ready ? t('trbtn2',{a:TR.mine.n.split(' ')[0],b:TR.theirs.n.split(' ')[0]}) : t('trbtn');
 }
 function tradeStep(d){
   const me=S.teams[S.me];
@@ -906,18 +980,18 @@ function tradeVerdict(){
 function doTrade(){
   const me=S.teams[S.me], rv=S.teams[TR.rival];
   if(!TR.mine||!TR.theirs) return;
-  if(TR.money>me.purse){ $('tr-msg').textContent='Purse mein itna paisa nahi hai'; return; }
+  if(TR.money>me.purse){ $('tr-msg').textContent=t('nopurse'); return; }
   const v=tradeVerdict();
   playSeq(['name/'+rv.code, v.accept?'trade-yes':'trade-no']);
   if(!v.accept){
-    $('tr-msg').textContent=rv.code+' maan nahi rahi, thoda better offer do';
+    $('tr-msg').textContent=t('reject',{c:rv.code});
     return;
   }
   const a=TR.mine, b=TR.theirs;
   me.players=me.players.filter(p=>p!==a).concat([b]);
   rv.players=rv.players.filter(p=>p!==b).concat([a]);
   me.purse-=TR.money; rv.purse+=TR.money;
-  $('tr-msg').textContent=rv.code+' maan gayi — '+a.n+' gaya, '+b.n+' aaya'+(TR.money?(' + '+money(TR.money)):'');
+  $('tr-msg').textContent=t('accept',{c:rv.code,a:a.n,b:b.n})+(TR.money?(' + '+money(TR.money)):'');
   TR.mine=null; TR.theirs=null; TR.money=0;
   renderTrade();
 }
@@ -1100,18 +1174,18 @@ function openPicker(){
   unlockAudio();
   pickedCode=null;
   const g=$('pickgrid');
-  g.innerHTML=TEAM_POOL.map(t=>'<button class="pick" data-code="'+t.code+'"><i class="sw" style="background:'+t.c+';color:'+textOn(t.c)+'">'+t.code+'</i><span class="nm">Team</span></button>').join('');
+  g.innerHTML=TEAM_POOL.map(tm=>'<button class="pick" data-code="'+tm.code+'"><i class="sw" style="background:'+tm.c+';color:'+textOn(tm.c)+'">'+tm.code+'</i><span class="nm">'+t('team')+'</span></button>').join('');
   Array.prototype.forEach.call(g.children,el=>{
     el.onclick=()=>{
       pickedCode=el.getAttribute('data-code');
       Array.prototype.forEach.call(g.children,c=>c.classList.remove('on'));
       el.classList.add('on');
-      const b=$('btn-pick-start'); b.disabled=false; b.textContent='Auction shuru karo — '+pickedCode;
+      const b=$('btn-pick-start'); b.disabled=false; b.textContent=t('pickbtn',{c:pickedCode});
       sfxBlip(true);
     };
   });
   $('btn-pick-start').disabled=true;
-  $('btn-pick-start').textContent='Pehle team chuno';
+  $('btn-pick-start').textContent=t('picknone');
   show('scr-pick');
 }
 function startGame(){
@@ -1134,13 +1208,15 @@ $('btn-home').onclick=()=>{show('scr-home');renderHomeStats()};
 $('btn-quit').onclick=quitGame;
 $('btn-back').onclick=()=>{show('scr-home');renderHomeStats()};
 $('btn-history').onclick=()=>{renderHistory();show('scr-history')};
-$('btn-clear').onclick=()=>{const d=loadDB();d.games=[];saveDB(d);renderHistory();toast('History saaf ho gayi')};
+$('btn-clear').onclick=()=>{const d=loadDB();d.games=[];saveDB(d);renderHistory();toast(t('cleared'))};
 $('btn-trade').onclick=openTrade;
 $('btn-trade-back').onclick=showResult;
 $('tr-plus').onclick=()=>tradeStep(50);
 $('tr-minus').onclick=()=>tradeStep(-50);
 $('tr-btn').onclick=doTrade;
 $('btn-pass').onclick=userPass;
+$('btn-lang').onclick=()=>{ applyLang(); show('scr-lang'); };
+$('btn-lang-back').onclick=()=>{ show('scr-home'); renderHomeStats(); };
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){hiddenAt=Date.now()}
@@ -1148,7 +1224,7 @@ document.addEventListener('visibilitychange',()=>{
     S.deadline+=Date.now()-hiddenAt; hiddenAt=0; paintClock();
   }
 });
-renderHomeStats();
+applyLang();
 </script>
 </body>
 </html>
