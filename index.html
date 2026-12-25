@@ -561,12 +561,28 @@ const RIVALS=3;                       // other teams in the room
 
 function teamByCode(c){ return TEAM_POOL.filter(t=>t.code===c)[0] }
 
+function orderPool(list){                 // stars poore auction mein barabar, pehla lot star
+  const stars=shuffle(list.filter(p=>(p.rt||0)>=90));
+  const rest=shuffle(list.filter(p=>(p.rt||0)<90));
+  const n=stars.length+rest.length;
+  if(!stars.length) return rest;
+  const slots={};
+  for(let i=0;i<stars.length;i++) slots[Math.floor(i*n/stars.length)]=1;
+  const out=[]; let si=0, ri=0;
+  for(let i=0;i<n;i++){
+    if(slots[i] && si<stars.length) out.push(stars[si++]);
+    else if(ri<rest.length) out.push(rest[ri++]);
+  }
+  while(si<stars.length) out.push(stars[si++]);
+  while(ri<rest.length) out.push(rest[ri++]);
+  return out;
+}
 function newGame(myCode){
   const mine=teamByCode(myCode)||TEAM_POOL[0];
   const others=shuffle(TEAM_POOL.filter(t=>t.code!==mine.code)).slice(0,RIVALS);
   S={teams:[{code:mine.code,c:mine.c,you:true,purse:PURSE,players:[],aggr:1}]
         .concat(others.map(t=>({code:t.code,c:t.c,you:false,purse:PURSE,players:[],aggr:0.72+Math.random()*0.7}))),
-     me:0, pool:shuffle(POOL.slice()), queue:[], unsold:[], lot:0, round:1,
+     me:0, pool:orderPool(POOL.slice()), queue:[], unsold:[], lot:0, round:1,
      cur:null, bid:0, leader:null, running:false, over:false,
      holdUntil:0, feed:[], lastTick:0, bids:0, saidPass:false, passed:false};
   S.totalLots=SQUAD*S.teams.length;
