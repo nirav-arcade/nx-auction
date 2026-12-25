@@ -782,10 +782,9 @@ function pushFeed(txt,who){
   el.innerHTML=S.feed.map(f=>'<li><span>'+f.t+'</span><em>'+f.w+'</em></li>').join('');
 }
 function teamInList(tm,i){                 // team list ka rule
-  if(tm.you) return false;                 // apni team neeche alag card mein
-  if(tm.players.length>=SQUAD) return false;      // squad bhar gaya
-  if(S.outSaid && S.outSaid[i]) return false;     // is player se bahar
   if(!S.bidders || !S.bidders[i]) return false;   // is player par boli hi nahin lagayi
+  if(S.outSaid && S.outSaid[i]) return false;     // is player se bahar
+  if(!tm.you && tm.players.length>=SQUAD) return false;   // AI squad bhar gaya
   return true;
 }
 function render(){
@@ -802,7 +801,7 @@ function render(){
     const tm=o.tm;
     const lead=S.leader!==null && S.teams[S.leader]===tm;
     return '<div class="rv'+(lead?' lead':'')+'"><i class="sw" style="background:'+tm.c+';color:'+textOn(tm.c)+'">'+tm.code+'</i>'+
-      '<b>'+money(tm.purse)+'</b><span>'+tm.players.length+'/'+SQUAD+'</span></div>';
+      '<b>'+money(tm.purse)+'</b><span>'+(tm.you?tm.players.length:tm.players.length+'/'+SQUAD)+'</span></div>';
   }).join('');
   $('lot-label').textContent = S.round===2 ? t('unsoldround') : t('lot',{n:Math.min(S.lot,S.totalLots),t:S.totalLots});
   squadList($('you-list'),me.players);
