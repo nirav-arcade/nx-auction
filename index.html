@@ -719,8 +719,9 @@ function doBid(i,forcePrice){
   if(S.leader===i) return;
   if(!S.teams[i].you && S.teams[i].players.length>=SQUAD) return;   // sirf AI team ka squad bhar sakta hai
   const p=S.cur;
-  const price = forcePrice!=null ? forcePrice
+  let price = forcePrice!=null ? forcePrice
     : (S.leader===null?(p.b||BASE):S.bid+inc(S.bid));
+  if(forcePrice!=null && S.leader!==null && price<=S.bid) price=S.bid+inc(S.bid);
   if(price>capFor(i)) return;
   if(!S.bidders) S.bidders={};
   S.bidders[i]=true;
@@ -841,7 +842,6 @@ function render(){
   squadList($('you-list'),me.players);
   const p=S.cur;
   const live=!!p && S.running;
-  const quiet = Date.now()>=S.holdUntil;
   const canPass = live && S.leader!==S.me && !S.passed;
   $('btn-pass').disabled=!canPass;
   const baseP=(p&&p.b)||BASE, cap=capFor(S.me);
@@ -851,7 +851,7 @@ function render(){
   const row=$('bidrow');
   row.style.gridTemplateColumns='repeat('+opts.length+',1fr)';
   row.innerHTML=opts.map(o=>{
-    const ok=live&&quiet&&S.leader!==S.me&&!S.passed&&me.players.length<SQUAD&&o.amt<=cap;
+    const ok=live&&S.leader!==S.me&&!S.passed&&o.amt<=cap;   // boli ke waqt button kabhi band nahin
     return '<button class="btn-bid" data-amt="'+o.amt+'" '+(ok?'':'disabled')+'>'+o.lab+'<small>'+money(o.amt)+'</small></button>';
   }).join('');
   Array.prototype.forEach.call(row.children,btn=>{
