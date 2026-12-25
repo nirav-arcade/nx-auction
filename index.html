@@ -702,6 +702,7 @@ function doBid(i,forcePrice){
     if(!canBid){ S.outSaid[k]=true; outCode=tm.code; break; }
   }
   if(outCode){
+    render();
     const wait=Math.max(900,Math.round(dur*1000))+180;
     S.holdUntil=Math.max(S.holdUntil, Date.now()+wait+900+SETTLE);
     setTimeout(()=>{ if(S.cur) playSeq(['name/'+outCode,'out']); }, wait);
@@ -746,12 +747,12 @@ function resolveLot(){
     pushFeed(p.n+' — unsold','—');
     toast(t('unsoldtoast',{n:p.n}),1700);
   } else {
-    const t=S.teams[S.leader];
-    t.players.push({...p,price:S.bid}); t.purse-=S.bid;
-    S.sold={price:S.bid,code:t.code,c:t.c};
-    soldCall(S.bid, t.code);
-    pushFeed(p.n+' — '+t.code, money(S.bid));
-    toast(t(t.you?'soldtoastmine':'soldtoast',{n:p.n,c:t.code,m:money(S.bid)}),1700);
+    const tm=S.teams[S.leader];
+    tm.players.push({...p,price:S.bid}); tm.purse-=S.bid;
+    S.sold={price:S.bid,code:tm.code,c:tm.c};
+    soldCall(S.bid, tm.code);
+    pushFeed(p.n+' — '+tm.code, money(S.bid));
+    toast(t(tm.you?'soldtoastmine':'soldtoast',{n:p.n,c:tm.code,m:money(S.bid)}),1700);
   }
   S.leader=null;
   render();                       // card par SOLD + final price + team
@@ -776,6 +777,12 @@ function pushFeed(txt,who){
   S.feed.unshift({t:txt,w:who}); S.feed=S.feed.slice(0,4);
   el.innerHTML=S.feed.map(f=>'<li><span>'+f.t+'</span><em>'+f.w+'</em></li>').join('');
 }
+function teamInList(tm,i){                 // team list ka rule: sirf jo abhi is player par boli laga sakti hai
+  if(tm.you) return false;                 // apni team alag band mein dikhti hai
+  if(tm.players.length>=SQUAD) return false;   // squad bhar gaya
+  if(S.outSaid && S.outSaid[i]) return false;  // is player se bahar ho gayi
+  return true;
+}
 function render(){
   if(!S) return;
   const me=S.teams[S.me];
@@ -786,10 +793,11 @@ function render(){
   $('you-slots').textContent=me.players.length+'/'+SQUAD;
   dots($('you-dots'),me.players);
   $('sq-you').textContent=me.code;
-  $('rivals').innerHTML=S.teams.filter(t=>!t.you).map(t=>{
-    const lead=S.leader!==null && S.teams[S.leader]===t;
-    return '<div class="rv'+(lead?' lead':'')+'"><i class="sw" style="background:'+t.c+';color:'+textOn(t.c)+'">'+t.code+'</i>'+
-      '<b>'+money(t.purse)+'</b><span>'+t.players.length+'/'+SQUAD+'</span></div>';
+  $('rivals').innerHTML=S.teams.map((tm,i)=>({tm:tm,i:i})).filter(o=>teamInList(o.tm,o.i)).map(o=>{
+    const tm=o.tm;
+    const lead=S.leader!==null && S.teams[S.leader]===tm;
+    return '<div class="rv'+(lead?' lead':'')+'"><i class="sw" style="background:'+tm.c+';color:'+textOn(tm.c)+'">'+tm.code+'</i>'+
+      '<b>'+money(tm.purse)+'</b><span>'+tm.players.length+'/'+SQUAD+'</span></div>';
   }).join('');
   $('lot-label').textContent = S.round===2 ? t('unsoldround') : t('lot',{n:Math.min(S.lot,S.totalLots),t:S.totalLots});
   squadList($('you-list'),me.players);
