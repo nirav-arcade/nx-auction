@@ -674,7 +674,7 @@ function nextLot(){
   setTimeout(()=>{
     if(!S||!S.cur) return;
     startClock(); render();
-    if(Math.random()<0.62) scheduleRivals(400+Math.random()*700);
+    scheduleRivals(400+Math.random()*900);            // har lot par AI ki nazar, har baar nahin boli
   }, openMs);
 }
 
@@ -711,7 +711,10 @@ function capFor(i){
 function maxFor(t,p){
   const base=p.b||BASE;
   let v=(base*1.55+(p.rt-70)*30)*t.aggr;
-  if(SQUAD-t.players.length<=2) v*=1.15;
+  if(p.rt>=90) v*=1.18;                      // star player: thoda premium
+  if(SQUAD-t.players.length<=2) v*=1.15;     // slots kam, zaroorat zyada
+  if(t.players.length===0) v*=1.08;          // khaali squad, pehla player chahiye
+  v=Math.min(v, t.purse*0.45);               // ek player par purse ka 45% se zyada nahin
   return v;
 }
 function doBid(i,forcePrice){
