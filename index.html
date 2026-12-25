@@ -292,13 +292,13 @@ h1.hero em{font-style:normal;color:var(--gold);display:block}
       </div>
     </div>
     <button class="soundchip" id="soundchip">&#128264; Sound chalu karne ke liye tap karo</button>
+    <div class="rivals" id="rivals"></div>
     <div class="purse you">
       <i class="band" id="you-band"></i>
-      <div class="who"><span class="team"><i class="sw" id="you-code">MI</i></span><span id="you-slots">0/5</span></div>
+      <div class="who"><span class="team"><i class="sw" id="you-code">MI</i></span><span id="you-slots">0</span></div>
       <div class="amt" id="you-purse">₹50.00 Cr</div>
       <div class="pdots" id="you-dots"></div>
     </div>
-    <div class="rivals" id="rivals"></div>
     <div class="card">
       <div class="phead">
         <div class="avwrap">
@@ -615,8 +615,8 @@ function applyLang(){
 function setLang(l){ if(!I18N[l]) return; LANG=l; try{localStorage.setItem('nxauction_lang',l)}catch(e){} applyLang(); }
 
 /* ================= lot flow ================= */
-function allFull(){ return S.teams.every(t=>t.players.length>=SQUAD) }
-function openCount(){ return S.teams.filter(t=>t.players.length<SQUAD).length }
+function allFull(){ return S.teams.filter(t=>!t.you).every(t=>t.players.length>=SQUAD) }   // AI teams full; tumhari team par koi cap nahin
+function openCount(){ return S.teams.filter(t=>!t.you && t.players.length<SQUAD).length + (S.teams[S.me].purse>=MINB?1:0) }
 
 function nextLot(){
   if(allFull()||openCount()===0) return finish();
@@ -627,7 +627,8 @@ function nextLot(){
   }
   const p=S.queue.shift();
   if(!p) return finish();
-  S.lot++; S.cur=p; S.bid=p.b||BASE; S.leader=null; S.bids=0; S.saidPass=false; S.passed=false; S.lastTick=0; S.outSaid={};
+  S.lot++; S.cur=p; S.bid=p.b||BASE; S.leader=null; S.bids=0; S.saidPass=false; S.passed=false; S.lastTick=0; S.outSaid={}; S.bidders={};
+  S.totalLots=Math.max(S.lot, S.lot+S.queue.length+S.pool.length+S.unsold.length);
   S.running=false;                          // clock sirf opening ke baad shuru hota hai
   S.total=FAST?3200:CLOCK;
   $('tfill').style.width='100%'; $('tbar').classList.remove('low');
@@ -670,6 +671,7 @@ function paintClock(){
 /* ================= bidding ================= */
 function capFor(i){
   const t=S.teams[i];
+  if(t.you) return t.purse;                    // tumhari team: sirf purse ki limit
   return t.purse - MINB*Math.max(0,SQUAD-t.players.length-1);
 }
 function maxFor(t,p){
@@ -681,11 +683,13 @@ function maxFor(t,p){
 function doBid(i,forcePrice){
   if(!S.running||!S.cur) return;
   if(S.leader===i) return;
-  if(S.teams[i].players.length>=SQUAD) return;   // squad full, cannot bid
+  if(!S.teams[i].you && S.teams[i].players.length>=SQUAD) return;   // sirf AI team ka squad bhar sakta hai
   const p=S.cur;
   const price = forcePrice!=null ? forcePrice
     : (S.leader===null?(p.b||BASE):S.bid+inc(S.bid));
   if(price>capFor(i)) return;
+  if(!S.bidders) S.bidders={};
+  S.bidders[i]=true;
   S.bid=price; S.leader=i; S.bids++;
   S.deadline=Date.now()+S.total;                 // clock resets on every bid
   const dur=bidCall(price,S.teams[i].code);      // announce this bid before anyone tops it
@@ -777,10 +781,11 @@ function pushFeed(txt,who){
   S.feed.unshift({t:txt,w:who}); S.feed=S.feed.slice(0,4);
   el.innerHTML=S.feed.map(f=>'<li><span>'+f.t+'</span><em>'+f.w+'</em></li>').join('');
 }
-function teamInList(tm,i){                 // team list ka rule: sirf jo abhi is player par boli laga sakti hai
-  if(tm.you) return false;                 // apni team alag band mein dikhti hai
-  if(tm.players.length>=SQUAD) return false;   // squad bhar gaya
-  if(S.outSaid && S.outSaid[i]) return false;  // is player se bahar ho gayi
+function teamInList(tm,i){                 // team list ka rule
+  if(tm.you) return false;                 // apni team neeche alag card mein
+  if(tm.players.length>=SQUAD) return false;      // squad bhar gaya
+  if(S.outSaid && S.outSaid[i]) return false;     // is player se bahar
+  if(!S.bidders || !S.bidders[i]) return false;   // is player par boli hi nahin lagayi
   return true;
 }
 function render(){
@@ -790,8 +795,8 @@ function render(){
   $('you-code').style.background=me.c; $('you-code').style.color=textOn(me.c);
   $('you-band').style.background=me.c;
   $('you-purse').textContent=money(me.purse);
-  $('you-slots').textContent=me.players.length+'/'+SQUAD;
-  dots($('you-dots'),me.players);
+  $('you-slots').textContent=me.players.length;        // koi squad cap nahin
+  $('you-dots').innerHTML='';                          // 5-slot dots ka matlab khatam
   $('sq-you').textContent=me.code;
   $('rivals').innerHTML=S.teams.map((tm,i)=>({tm:tm,i:i})).filter(o=>teamInList(o.tm,o.i)).map(o=>{
     const tm=o.tm;
